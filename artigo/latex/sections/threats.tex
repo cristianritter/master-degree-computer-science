@@ -25,7 +25,8 @@ side, we rely on a single detector and on its default definitions of test smells
 the defect we identified, we did not measure the detector's accuracy on our data.
 
 The deterministic binding finds the tests dedicated to a class by name or by the tool's
-own resolution. We measured its precision, but not its recall: tests dedicated to a class
+own resolution. Like Cai~\cite{cai2026paired}, we favor precision over recall: we
+measured the precision of the binding, but not its recall, and tests dedicated to a class
 under an unconventional name are not linked. Our results therefore speak for tests that
 can be identified as dedicated to a class, which is the construct of RQ1.
 

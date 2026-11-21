@@ -36,9 +36,9 @@ long-lived Java repositories, in classes linked by naming convention and audited
 Cai relates test smells to implementation smells detected by DesigniteJava, such as Long
 Statement and Magic Number. The most prevalent rules have modest lift, which Cai
 attributes to the ubiquity of these smells rather than to a strong dependence; the
-strongest rules hold only in a few repositories. Our production side is a different kind
-of smell: the design smells of MLCQ, as judged by reviewers, aggregated per production
-class.
+strongest rules hold only in a few repositories. Our production side covers different
+smells, judged rather than detected: Blob, Data Class, Feature Envy, and Long Method, as
+graded by the MLCQ reviewers and aggregated per production class.
 
 In these studies, the reported associations involve detected smells tied to size and
 complexity, and none of them controls for the size of the tests. Such a control has
