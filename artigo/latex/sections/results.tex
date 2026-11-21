@@ -107,10 +107,11 @@ our tests could detect.}
 \subsection{RQ3: Normalization and Binding}
 \label{sec:res-rq3}
 
-Each of the two measurement decisions changes the answer to RQ1.
+The two measurement decisions affect RQ1 in different ways: normalization decides whether
+a small relation appears, and binding decides which tests are being measured.
 
 \paragraph{Normalization}
-Whether test smells are counted or divided by test size decides whether a relation
+Whether test smells are counted or divided by test size decides whether a small relation
 appears. As a raw count, they are related to perceived severity ($p$ = \FpBrutoDet{} for
 the correlation, \FpajBrutoExtremos{} for confirmed versus clean files); as density, they
 are not ($p$ = \FpDensidadeDet{} and \FpajDensidadeExtremos{}). As shown in RQ1, the raw
@@ -118,8 +119,8 @@ count carries the size of the test, and test size is itself related to the label
 that counts test smells without dividing by size measures, in part, test size.
 
 \paragraph{Binding}
-Linking each class to every test that references it also changes the answer, because most
-of these tests are not dedicated to the class. In the extended branch (\FarquivosAmp{}
+Linking each class to every test that references it changes which tests are measured:
+most of these tests are not dedicated to the class. In the extended branch (\FarquivosAmp{}
 files), the correlation is close to zero for all three outcomes (Table~\ref{tab:rq1}).
 With more files, the estimate is narrower than in the deterministic branch: at 90\% the
 interval ends at \FmaiorEfeitoAmp{}, below the threshold of a small correlation, and
@@ -129,7 +130,7 @@ pairs of this branch, against \FprecisaoHumanaDet{} in the deterministic branch;
 executes code of the class in \FprecisaoHumanaAmpAmplo{} of them. Most tests linked by a
 static reference use the class without testing it.
 
-\rqanswer{RQ3}{Both decisions change the result. Without dividing by test size, a relation
-appears that partly reflects test size. Linking classes to every test that references
+\rqanswer{RQ3}{Both decisions matter, in different ways. Without dividing by test size, a
+small relation appears that partly reflects test size. Linking classes to every test that references
 them yields a precise null result, but about tests that, for the most part, do not test
 the class.}

@@ -25,8 +25,9 @@ class in a curated code smell data set.
 
 RQ1 is the main question and is answered with three operationalizations
 (Section~\ref{sec:analysis}). RQ2 checks whether a null aggregate result hides opposite
-effects of individual smells. RQ3 makes explicit the two measurement decisions that, in
-our data, decide whether an association appears at all.
+effects of individual smells. RQ3 makes explicit two measurement decisions: whether test
+smells are divided by test size, which in our data decides whether a small association
+appears, and which tests are linked to a class, which decides what is being measured.
 
 Figure~\ref{fig:pipeline} summarizes the pipeline: we collect test smells in the
 repositories of the code smell data set, at the commit the reviewers saw
