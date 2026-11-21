@@ -1,0 +1,47 @@
+% !TEX root = ../main.tex
+% Ameacas a validade. Nenhum numero digitado: todo valor vem de uma macro \F... de fatos.tex,
+% gerada por artigo/tools/folha_de_fatos.py. O conferidor (folha_de_fatos.py --conferir)
+% recusa digito solto neste arquivo.
+% So entram as ameacas que continuam abertas. As que o desenho resolve ficam na primeira
+% frase, apenas com a remissao a secao onde a decisao e tomada; nada da metodologia ou dos
+% resultados e repetido aqui.
+
+\section{Threats to Validity}
+\label{sec:threats}
+
+Several threats are addressed by the design and discussed where each decision is made:
+the circularity of binary labels in MLCQ (Section~\ref{sec:mlcq}), analyzing code other
+than the code the reviewers saw and the nested class defect of the detector
+(Section~\ref{sec:collection}), test size as a confounder (Section~\ref{sec:outcomes}),
+and the dependence among files of the same repository and multiple testing
+(Section~\ref{sec:analysis}). We discuss below the threats that remain, following Wohlin
+et al.~\cite{wohlin2012experimentation}.
+
+\paragraph{Construct validity}
+Our label is the severity that developers perceived, not an objective property of the
+class. Other reviewers might judge the same classes differently; our conclusions concern
+smells as perceived by the MLCQ reviewers, not smells defined by metrics. On the other
+side, we rely on a single detector and on its default definitions of test smells. Beyond
+the defect we identified, we did not measure the detector's accuracy on our data.
+
+The deterministic binding finds the tests dedicated to a class by name or by the tool's
+own resolution. We measured its precision, but not its recall: tests dedicated to a class
+under an unconventional name are not linked. Our results therefore speak for tests that
+can be identified as dedicated to a class, which is the construct of RQ1.
+
+\paragraph{Internal validity}
+The precision audit, which decides the role of each branch, was judged by the first
+author. The protocol was registered beforehand, the judgments were blind to the stratum,
+and a second rater measured their agreement (Section~\ref{sec:binding}).
+
+\paragraph{Conclusion validity}
+Our main result is a null one. The design rules out moderate and large associations, but a
+small association below what it can detect remains possible
+(Section~\ref{sec:res-rq1}).
+
+\paragraph{External validity}
+Our data are open-source Java projects tested with JUnit, the four code smells judged in
+MLCQ, and the repositories of MLCQ still available at the reviewed commit. Other languages,
+test frameworks, code smells, or detectors may behave differently. The replication package
+allows the study to be repeated on other data sets that pair developer judgments with a
+specific commit.
