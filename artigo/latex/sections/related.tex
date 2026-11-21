@@ -1,0 +1,65 @@
+% !TEX root = ../main.tex
+% Trabalhos relacionados. Nenhum numero digitado: o conferidor (folha_de_fatos.py --conferir)
+% recusa digito solto neste arquivo, inclusive anos; os anos ficam so no refs.bib.
+% Os trabalhos proximos vem um por um: o que fez, o que encontrou e como diferimos. O fio do
+% bloco: as associacoes relatadas envolvem smells detectados, ligados a tamanho e
+% complexidade, sem controle do tamanho do teste. O rotulo percebido e apresentado como um
+% rotulo diferente, nunca contra a deteccao: o nosso lado dos testes tambem e detectado.
+
+\section{Related Work}
+\label{sec:related}
+
+\paragraph{Test smells and production code}
+Several studies relate test smells to the production code their tests exercise. We
+discuss the closest ones in turn.
+
+Tahir et al.~\cite{tahir2016classfeatures} correlate metrics of production classes with
+the number of test smell types in their unit tests, and find that complexity metrics, such
+as cyclomatic complexity and weighted methods per class, are strong indicators of smelly
+tests. They interpret the association as a consequence of the size and complexity of the
+class, and do not control for the size of the tests, although test smells grow with it:
+using the same detector as our study, Martins et al.~\cite{martins2024diffusion} find that
+most test smells correlate with the size, complexity, and coupling of the test code. The
+number of test smell types is one of our outcomes; we report it alongside density and with
+the effect of test size removed (Section~\ref{sec:res-rq1}).
+
+Tufano et al.~\cite{tufano2016nature} mine association rules between the test smells of a
+test class and the code smells, detected by DECOR, of every production class with which
+the test has a structural dependency. They find that Eager Test and Assertion Roulette
+co-occur with smells of large and complex classes, such as Blob and Spaghetti Code, and
+explain it by the effort of testing such classes. Their binding includes classes that a
+test uses without testing them; ours keeps only the tests dedicated to a class
+(Section~\ref{sec:binding}).
+
+Cai~\cite{cai2026paired} is the most recent study of the question. Mining the history of
+long-lived Java repositories, in classes linked by naming convention and audited as we do,
+Cai relates test smells to implementation smells detected by DesigniteJava, such as Long
+Statement and Magic Number. The most prevalent rules have modest lift, which Cai
+attributes to the ubiquity of these smells rather than to a strong dependence; the
+strongest rules hold only in a few repositories. Our production side is a different kind
+of smell: the design smells of MLCQ, as judged by reviewers, aggregated per production
+class.
+
+In these studies, the reported associations involve detected smells tied to size and
+complexity, and none of them controls for the size of the tests. Such a control has
+precedent in the study of test smells: Spadini et al.~\cite{spadini2018testsmells} find
+that production code exercised by smelly tests is more defect-prone, also when the
+size of the tests is controlled. The control for test size and the binding are the two
+measurement decisions that our RQ3 examines (Section~\ref{sec:res-rq3}).
+
+\paragraph{Developer judgments of code smells}
+Data sets of developer judgments, such as MLCQ~\cite{madeyski2020mlcq}, are used mainly as
+ground truth for detection: ImprovMLCQ~\cite{carneiro2025improvmlcq}, for instance,
+enriches MLCQ with metrics and the output of detection tools to train machine learning
+detectors. We are not aware of studies that use these judgments to ask whether the
+classes developers perceive as smelly are tested by worse tests.
+
+\paragraph{Test smell detection and test-to-code binding}
+Test smells were first catalogued by van Deursen et al.~\cite{vandeursen2001refactoring};
+we detect them with JNose~\cite{virginio2020jnose}, built on
+tsDetect~\cite{peruma2020tsdetect}. Linking a test to the class it tests is a problem of
+its own. Van Rompaey and Demeyer~\cite{vanrompaey2009traceability} compare strategies
+based on naming conventions, static call graphs, calls before assertions, lexical
+analysis, and version history, and find that naming conventions yield highly accurate
+links where they are followed. Our deterministic branch relies on them
+(Section~\ref{sec:binding}).
