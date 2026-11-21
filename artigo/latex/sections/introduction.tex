@@ -19,9 +19,9 @@ link findings on both sides and direct the review of tests to the classes that n
 most~\cite{cai2026paired}.
 
 These studies characterize the production side with metrics or with smells detected by a
-tool. We ask the question from the side of the developers: are the classes that developers
-judge to be smelly tested by worse tests? MLCQ~\cite{madeyski2020mlcq} makes this question
-answerable. Its reviewers, \FrevisoresMlcq{} professional developers, graded the severity
+tool. We take the production side from a data set of developer judgments instead: is the
+severity of the code smells of a production class related to the test smells of the tests
+dedicated to it? MLCQ~\cite{madeyski2020mlcq} makes this question answerable. Its reviewers, \FrevisoresMlcq{} professional developers, graded the severity
 of four code smells in open-source Java projects, from none to critical, at a recorded
 commit. Severity expresses how urgently a smell needs attention, information a team can
 use to decide where to look first.
@@ -31,11 +31,11 @@ with JNose~\cite{virginio2020jnose}, and linked each annotated production class 
 tests dedicated to it, auditing the binding for whether the class is the target of the
 test. Our primary outcome is test smell density, the number of occurrences divided by the
 size of the tests. The resulting data set has \FarquivosDet{} production files from
-\FreposDet{} repositories. RQ1 asks whether perceived severity is associated with test
+\FreposDet{} repositories. RQ1 asks whether code smell severity is associated with test
 smell density, RQ2 whether any individual test smell or pair of smells is, and RQ3 how the
 normalization of the outcome and the binding affect the answer.
 
-We found no association between perceived severity and test smell density; the data rule
+We found no association between code smell severity and test smell density; the data rule
 out a moderate or large one, though not a small one. A count of test smells, without
 dividing by the size of the tests, does grow with severity, in the direction reported by
 earlier studies; but part of this association reflects test size: it weakens when test
@@ -46,9 +46,9 @@ the most part, do not test the class.
 
 This paper makes four contributions:
 \begin{itemize}
-  \item To our knowledge, the first study relating the severity of code smells perceived
-  by developers to the test smells of the tests dedicated to the judged classes.
-  \item Evidence that this relation is at most small: perceived severity cannot stand in
+  \item To our knowledge, the first study relating the severity of code smells, as graded
+  by developers, to the test smells of the tests dedicated to the graded classes.
+  \item Evidence that this relation is at most small: code smell severity cannot stand in
   for an assessment of the tests themselves.
   \item We show that the small association that raw counts suggest reflects, in part, the
   size of the tests, and that linking a class to every test that references it measures,
