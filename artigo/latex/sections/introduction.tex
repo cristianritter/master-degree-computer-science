@@ -1,0 +1,66 @@
+% !TEX root = ../main.tex
+% Introducao. Nenhum numero digitado: o conferidor (folha_de_fatos.py --conferir) recusa digito
+% solto neste arquivo. So macros de escala; os achados vao em palavras, sem rho nem p.
+% O rotulo percebido e motivado por si mesmo, nunca contra a deteccao. Os achados se ligam
+% aos anteriores como continuacao: a contagem bruta reproduz a direcao relatada, o controle
+% de tamanho a desfaz. O ramo estendido e licao de medida, nunca reforco do nulo.
+
+\section{Introduction}
+\label{sec:intro}
+
+Production code and test code evolve together, and both accumulate smells: symptoms of
+design and implementation choices that make code harder to understand and
+maintain~\cite{vandeursen2001refactoring}. A natural expectation is that the two go
+together, that problematic classes are tested by problematic tests. Several studies
+support it, reporting associations between test smells and the complexity of the
+production class~\cite{tahir2016classfeatures} or the code smells detected in
+it~\cite{tufano2016nature,cai2026paired}. If the expectation holds, quality tools could
+link findings on both sides and direct the review of tests to the classes that need it
+most~\cite{cai2026paired}.
+
+These studies characterize the production side with metrics or with smells detected by a
+tool. We ask the question from the side of the developers: are the classes that developers
+judge to be smelly tested by worse tests? MLCQ~\cite{madeyski2020mlcq} makes this question
+answerable. Its reviewers, \FrevisoresMlcq{} professional developers, graded the severity
+of four code smells in open-source Java projects, from none to critical, at a recorded
+commit. Severity expresses how urgently a smell needs attention, information a team can
+use to decide where to look first.
+
+We collected the test smells of the MLCQ repositories at the commit the reviewers saw,
+with JNose~\cite{virginio2020jnose}, and linked each annotated production class to the
+tests dedicated to it, auditing the binding for whether the class is the target of the
+test. Our primary outcome is test smell density, the number of occurrences divided by the
+size of the tests. The resulting data set has \FarquivosDet{} production files from
+\FreposDet{} repositories. RQ1 asks whether perceived severity is associated with test
+smell density, RQ2 whether any individual test smell or pair of smells is, and RQ3 how the
+normalization of the outcome and the binding affect the answer.
+
+We found no association between perceived severity and test smell density; the data rule
+out a moderate or large one, though not a small one. A count of test smells, without
+dividing by the size of the tests, does grow with severity, in the direction reported by
+earlier studies; but part of this association reflects test size: it weakens when test
+size is controlled, and disappears when the count is divided by it. No
+individual test smell explains the absence of an association. Finally, linking each class
+to every test that references it yields a precise null result, but about tests that, for
+the most part, do not test the class.
+
+This paper makes four contributions:
+\begin{itemize}
+  \item To our knowledge, the first study relating the severity of code smells perceived
+  by developers to the test smells of the tests dedicated to the judged classes.
+  \item Evidence that this relation is at most small: perceived severity cannot stand in
+  for an assessment of the tests themselves.
+  \item We show that the small association that raw counts suggest reflects, in part, the
+  size of the tests, and that linking a class to every test that references it measures,
+  for the most part, tests that exercise the class without testing it.
+  \item A data set that pairs the MLCQ judgments with the test smells of the tests
+  dedicated to each judged class, collected at the commit the reviewers saw, together with
+  the audited binding.
+\end{itemize}
+All data, scripts, and audit spreadsheets are available in a replication package, and
+every number in this paper is generated from them.
+
+Section~\ref{sec:related} discusses related work, Section~\ref{sec:design} describes the
+study design, Section~\ref{sec:results} reports the results,
+Section~\ref{sec:threats} discusses threats to validity, and
+Section~\ref{sec:conclusion} concludes.
