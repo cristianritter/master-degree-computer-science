@@ -127,3 +127,33 @@ testes estão sendo medidos.
 - **Introdução e título:** a frase que resume as RQs e o título.
 
 Se o senhor preferir outro caminho em algum dos pontos, é só comentar aqui.
+
+---
+
+## 6. Ordem de apresentação dos resultados
+
+**O que o senhor sugeriu** (comentário na introdução): inverter a lógica do discurso em todos
+os lugares onde os resultados aparecem, falando primeiro dos pontos em que se identificaram
+relações e só depois da ausência de correlação significativa, para que o resultado não pareça
+um simples "não há relação".
+
+**O que eu acho:** concordo com o objetivo. Abrir com "não encontramos associação" subestima
+o trabalho, e o nosso resultado nulo vem acompanhado de achados que hoje aparecem depois dele.
+Só não temos relações moderadas para colocar na frente: a única associação que aparece é a da
+contagem bruta de test smells, que é pequena e reflete em parte o tamanho dos testes. Abrir
+por ela, como achado principal, destacaria justamente o efeito de medida que o artigo mostra,
+e o leitor encontraria o contrário nos resultados da RQ1.
+
+**Proposta:** abrir com o que o estudo mostra, nesta ordem:
+
+1. contados sem dividir pelo tamanho dos testes, os test smells crescem com a severidade, na
+   mesma direção dos estudos anteriores;
+2. essa associação vem em parte do tamanho dos testes: enfraquece quando o tamanho é
+   controlado e desaparece na densidade (normalização, RQ2 na numeração do item 5);
+3. ligar cada classe a todo teste que a referencia mede, na maior parte, testes que não a
+   testam (binding, RQ3);
+4. por isso a severidade dos code smells não substitui a avaliação dos próprios testes: a
+   relação é no máximo pequena (RQ1).
+
+Os números não mudam, só a ordem e a ênfase. Isso afeta o resumo, o parágrafo de resultados e
+as contribuições da introdução, e a conclusão.
