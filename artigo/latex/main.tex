@@ -24,7 +24,24 @@ Density in Dedicated Tests}
 \maketitle
 
 \begin{abstract}
-To be written.
+Several studies report that test smells are associated with the complexity or the code
+smells of the production class under test, which suggests that problematic classes are
+tested by problematic tests. These studies characterize the production side with metrics
+or with smells detected by a tool. We take it instead from MLCQ, a data set in which
+professional developers graded the severity of four code smells in open-source Java
+projects. We collected the test smells of the MLCQ repositories at the commit the
+reviewers saw, linked each graded production class to the tests dedicated to it, and
+audited this binding. In \FarquivosDet{} production files from \FreposDet{} repositories,
+we found no association between code smell severity and test smell density, the number of
+test smells divided by the size of the tests; the data rule out a moderate or large
+association, though not a small one. A raw count of test smells does grow with severity,
+but part of this association reflects test size, and it disappears when the count is
+divided by it. No individual test smell, and no pair of code smell and test smell, is
+associated with severity. Linking each class to every test that references it yields a
+precise null result, but about tests that, for the most part, do not test the class.
+Code smell severity, therefore, cannot stand in for an assessment of the tests, and
+studies relating the two sides should normalize test smells by test size and audit the
+binding between classes and tests.
 \end{abstract}
 
 \input{sections/introduction}
@@ -39,7 +56,32 @@ To be written.
 
 \section{Conclusion}
 \label{sec:conclusion}
-To be written.
+
+We asked whether the severity of the code smells that developers graded in a production
+class is related to the test smells of the tests dedicated to it. Pairing the MLCQ
+judgments with the test smells detected at the commit the reviewers saw, we found no
+such relation: classes judged more severe are not tested by tests with a higher density
+of test smells (RQ1). The data rule out a moderate or large association, but not a small
+one. No individual test smell, and no pair of code smell and test smell, explains the
+absence of an association (RQ2).
+
+Two measurement decisions shape the answer (RQ3). Counted without dividing by test size,
+test smells do grow with severity, in the direction reported by earlier studies; but
+classes judged more severe have slightly larger tests, and larger tests have more smells,
+so this association reflects test size in part. Linking each class to every test that
+references it, in turn, narrows the estimate around zero, but the audit shows that most
+of these tests use the class without testing it.
+
+For practitioners, these results mean that the severity of the code smells of a class
+does not indicate the quality of its tests: tests need to be assessed on their own. For
+researchers, they mean that studies relating production code and test code should divide
+test smells by the size of the tests, or control for it, and should verify that the tests
+linked to a class are the ones that test it.
+
+Future work can extend the study to other languages, test frameworks, and detectors, to
+the recall of the binding between classes and tests, and to larger samples, which would
+be needed to confirm or rule out a small association. The data set, scripts, and audit
+spreadsheets in the replication package allow these studies to start from our data.
 
 \bibliographystyle{IEEEtran}
 \bibliography{refs}
