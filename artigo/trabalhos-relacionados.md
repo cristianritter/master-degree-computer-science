@@ -12,7 +12,7 @@ Não é revisão sistemática. É um levantamento dirigido, e está registrado c
 
 **Tahir, A., Counsell, S., MacDonell, S.G. (2016). An empirical study into the relationship
 between class features and test smells.** APSEC 2016, pp. 137–144.
-DOI [10.1109/APSEC.2016.34](https://doi.org/10.1109/APSEC.2016.34) ·
+DOI [10.1109/APSEC.2016.029](https://doi.org/10.1109/APSEC.2016.029) ·
 [arXiv:2103.14781](https://arxiv.org/abs/2103.14781)
 
 | | |
