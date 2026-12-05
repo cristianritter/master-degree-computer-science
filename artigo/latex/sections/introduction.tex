@@ -15,16 +15,15 @@ together, that problematic classes are tested by problematic tests. Several stud
 support it, reporting associations between test smells and the complexity of the
 production class~\cite{tahir2016classfeatures} or the code smells detected in
 it~\cite{tufano2016nature,cai2026paired}. If the expectation holds, quality tools could
-link findings on both sides and direct the review of tests to the classes that need it
-most~\cite{cai2026paired}.
+link findings on both sides and guide their joint refactoring~\cite{cai2026paired}.
 
 These studies characterize the production side with metrics or with smells detected by a
 tool. We take the production side from a data set of developer judgments instead: is the
 severity of the code smells of a production class related to the test smells of the tests
 dedicated to it? MLCQ~\cite{madeyski2020mlcq} makes this question answerable. Its reviewers, \FrevisoresMlcq{} professional developers, graded the severity
 of four code smells in open-source Java projects, from none to critical, at a recorded
-commit. Severity expresses how urgently a smell needs attention, information a team can
-use to decide where to look first.
+commit. Unlike a binary label, a graded severity is information a team can use to decide
+where to look first.
 
 We collected the test smells of the MLCQ repositories at the commit the reviewers saw,
 with JNose~\cite{virginio2020jnose}, and linked each annotated production class to the

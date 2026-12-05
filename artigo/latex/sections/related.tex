@@ -50,14 +50,13 @@ measurement decisions that our RQ3 examines (Section~\ref{sec:res-rq3}).
 \paragraph{Developer judgments of code smells}
 Data sets of developer judgments, such as MLCQ~\cite{madeyski2020mlcq}, are used mainly as
 ground truth for detection: ImprovMLCQ~\cite{carneiro2025improvmlcq}, for instance,
-enriches MLCQ with metrics and the output of detection tools to train machine learning
-detectors. We are not aware of studies that relate these judgments to the test smells of
+enriches MLCQ with features extracted by metrics and code smell detection tools to
+evaluate machine learning detectors. We are not aware of studies that relate these judgments to the test smells of
 the tests of the judged classes.
 
 \paragraph{Test smell detection and test-to-code binding}
-Test smells were first catalogued by van Deursen et al.~\cite{vandeursen2001refactoring};
-we detect them with JNose~\cite{virginio2020jnose}, built on
-tsDetect~\cite{peruma2020tsdetect}. Linking a test to the class it tests is a problem of
+The concept of test smells was introduced by van Deursen
+et al.~\cite{vandeursen2001refactoring}; we detect them with JNose~\cite{virginio2020jnose}. Linking a test to the class it tests is a problem of
 its own. Van Rompaey and Demeyer~\cite{vanrompaey2009traceability} compare strategies
 based on naming conventions, static call graphs, calls before assertions, lexical
 analysis, and version history, and find that naming conventions yield highly accurate
