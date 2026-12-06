@@ -830,3 +830,52 @@ production code (RQ3).
 (a nota só existia no Overleaf). O comentário do orientador no parágrafo deixou de aparecer na
 margem. Saíram das pendências a generalização "tied to size and complexity" e a do parágrafo de
 síntese; a de "Several studies" ficou restrita à introdução.
+
+---
+
+## 14. Trabalhos relacionados: subseção *Developer judgments of code smells*
+
+**Arquivo:** `sections/related.tex`, subseção *Developer judgments of code smells*.
+
+**Pedido do orientador (resumo):** afirmar a lacuna com "to the best of our knowledge" (edição
+direta em vermelho) e trocar "classes" por um termo de código de produção. Comentário:
+
+- em "classes": "production source-code"?
+
+**Texto anterior** (com a edição do orientador):
+
+```latex
+Data sets of developer judgments, such as MLCQ~\cite{madeyski2020mlcq}, are used mainly as
+ground truth for detection: ImprovMLCQ~\cite{carneiro2025improvmlcq}, for instance,
+enriches MLCQ with features extracted by metrics and code smell detection tools to
+evaluate machine learning detectors. \textcolor{red}{To the best of our knowledge, we were unable to find studies that} relate Developer judgments to the test smells of
+the tests of the judged classes.
+```
+
+**Nossa proposta:** manter o "to the best of our knowledge" dele, trocar "judged classes" por
+"judged code" e acrescentar uma frase final com a diferença para o nosso estudo.
+
+**Motivos:**
+
+- "to the best of our knowledge" junto com "we were unable to find" ficava redundante, e
+  "Developer" estava com maiúscula no meio da frase;
+- o MLCQ julga amostras que são classes (Blob, Data Class) ou métodos (Feature Envy, Long
+  Method), então "judged classes" era impreciso; "judged code" é fiel ao MLCQ e atende ao
+  comentário;
+- a subseção terminava na lacuna; a frase final diz a diferença, no estilo pedido para as outras
+  subseções (o que os trabalhos fazem e, no fim, a diferença para o nosso).
+
+**Texto novo:**
+
+```latex
+Data sets of developer judgments, such as MLCQ~\cite{madeyski2020mlcq}, are used mainly as
+ground truth for detection: ImprovMLCQ~\cite{carneiro2025improvmlcq}, for instance,
+enriches MLCQ with features extracted by metrics and code smell detection tools to
+evaluate machine learning detectors. To the best of our knowledge, no study relates these
+judgments to the test smells of the tests that exercise the judged code. Our study uses the
+MLCQ judgments not as ground truth for detection, but as the production side of that
+relation.
+```
+
+**Mudanças:** parágrafo substituído no Overleaf e no repositório; o comentário do orientador em
+"classes" deixou de aparecer na margem.

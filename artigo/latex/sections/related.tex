@@ -20,8 +20,10 @@ production code, and the studies that relate test smells to production code.
 Data sets of developer judgments, such as MLCQ~\cite{madeyski2020mlcq}, are used mainly as
 ground truth for detection: ImprovMLCQ~\cite{carneiro2025improvmlcq}, for instance,
 enriches MLCQ with features extracted by metrics and code smell detection tools to
-evaluate machine learning detectors. We are not aware of studies that relate these judgments to the test smells of
-the tests of the judged classes.
+evaluate machine learning detectors. To the best of our knowledge, no study relates these
+judgments to the test smells of the tests that exercise the judged code. Our study uses the
+MLCQ judgments not as ground truth for detection, but as the production side of that
+relation.
 
 \paragraph{Test smell detection and test-to-code binding}
 The concept of test smells was introduced by van Deursen
