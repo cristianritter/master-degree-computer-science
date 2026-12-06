@@ -37,15 +37,17 @@ links where they are followed. Our deterministic branch relies on them
 Several studies relate test smells to the production code their tests exercise. We
 discuss the closest ones in turn.
 
-Tahir et al.~\cite{tahir2016classfeatures} correlate metrics of production classes with
-the number of test smell types in their unit tests, and find that complexity metrics, such
-as cyclomatic complexity and weighted methods per class, are strong indicators of smelly
-tests. They interpret the association as a consequence of the size and complexity of the
-class, and do not control for the size of the tests, although test smells grow with it:
-using the same detector as our study, Martins et al.~\cite{martins2024diffusion} find that
-most test smells correlate with the size, complexity, and coupling of the test code. The
-number of test smell types is one of our outcomes; we report it alongside density and with
-the effect of test size removed (Section~\ref{sec:res-rq1}).
+Tahir et al.~\cite{tahir2016classfeatures} link production classes to their unit tests by
+naming convention and static call graph, and correlate metrics of the classes with the
+number of test smell types in the tests. Complexity metrics, such as cyclomatic complexity
+and weighted methods per class, are strong indicators of smelly tests. Among the
+explanations the authors offer is the size of the tests: a complex class may be tested by a
+large unit test, which has more chances of containing test smells. They do not control for
+test size, however, although test smells grow with it~\cite{martins2024diffusion}, so the
+association does not separate smellier tests from larger ones. Our study differs in the
+production side, the severity of code smells graded by developers instead of class metrics,
+and in the outcome: we divide test smells by the size of the tests, and report the number
+of test smell types with the effect of test size removed (Section~\ref{sec:res-rq2}).
 
 Tufano et al.~\cite{tufano2016nature} mine association rules between the test smells of a
 test class and the code smells, detected by DECOR, of every production class with which

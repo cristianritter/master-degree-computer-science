@@ -15,13 +15,6 @@ lista quando vira uma entrada do histórico.
   complexity" generaliza além das fontes (Cai trabalha com smells como Long Statement e Magic
   Number, que não são de tamanho nem de complexidade). Revisar ao reescrever o parágrafo final
   da seção.
-- **Trabalhos relacionados, parágrafo do Tahir:** o texto diz que Tahir et al. interpretam a
-  associação pelo tamanho e complexidade *da classe*; pela fonte, eles propõem o tamanho *do
-  teste* como mecanismo (classes complexas recebem testes maiores, com mais chance de smells),
-  sem controlá-lo. Corrigir ao reescrever o parágrafo.
-- **Trabalhos relacionados, parágrafo do Tahir:** a referência "(Section~\ref{sec:res-rq1})"
-  para o número de tipos de test smells ficou desatualizada: esse desfecho (*distinct*) agora é
-  apresentado na RQ2.
 - **Introdução, 1º parágrafo:** as edições do orientador ("production code" no lugar de
   "classes", "recent studies", "have supported expectation") estão só no Overleaf; o repositório
   tem a versão anterior. Na edição falta "this" em "have supported [this] expectation". Resolver
@@ -560,3 +553,75 @@ production code, and the studies that relate test smells to production code.
 sobre o "..." deixou de aparecer na margem; no repositório, o parágrafo foi inserido no mesmo
 lugar. O "limited number of studies" foi mantido; a introdução e a subseção dos estudos mais
 próximos ainda dizem "Several studies", o que foi anotado nas pendências.
+
+---
+
+## 10. Trabalhos relacionados: parágrafo do Tahir
+
+**Arquivo:** `sections/related.tex`, subseção *Test smells and production code*.
+
+**Pedido do orientador (resumo):** deixar explícitas as principais diferenças entre o estudo do
+Tahir e o nosso, e evitar "production class". Comentários no parágrafo:
+
+- em "production classes": "Eu prefiro evitar a terminologia "production class". Acho que seria melhor referir sempre como "production code", para deixar uma visão um pouco mais genérica e não somente focado em programação orientada a objetos, pois parece limitar muito o escopo da pesquisa"
+- na frase final ("The number of test smell types is one of our outcomes…"): "E quais as principais diferenças entre esse estudo e o seu?"
+
+Em outro comentário da subseção, ele pediu o estilo de apresentar primeiro o que o estudo fez e
+deixar a diferença explícita na última frase do parágrafo.
+
+**Texto anterior** (com as edições do orientador):
+
+```latex
+Tahir et al.~\cite{tahir2016classfeatures} correlate metrics of production classes with
+the number of test smell types in their unit tests, and find that complexity metrics, such
+as cyclomatic complexity and weighted methods per class, are strong indicators of smelly
+tests. They interpret the association as a consequence of the size and complexity of the
+class, and do not control for the size of the tests, although test smells grow with it.
+Using the same detector as our study/, Martins et al.~\cite{martins2024diffusion} find that
+most test smells correlate with the size, complexity, and coupling of the test code. The
+number of test smell types is one of our outcomes; we report it alongside density and with
+the effect of test size removed (Section~\ref{sec:res-rq1}).
+```
+
+**Nossa proposta:** reescrever o parágrafo nesse estilo: o que o estudo fez, o que encontrou e,
+na última frase, a diferença para o nosso.
+
+**Motivos:**
+
+- a última frase falava de um desfecho nosso, não da diferença; agora diz que diferimos no lado da
+  produção (severidade julgada por desenvolvedores, não métricas de classe) e no desfecho
+  (densidade e número de tipos de test smells com o efeito do tamanho removido);
+- a descrição da explicação do Tahir estava imprecisa: pela fonte, ele propõe o tamanho *do teste*
+  como uma das explicações ("may"), não só o tamanho da classe; o texto diz "among the
+  explanations the authors offer";
+- a frase sobre o Martins et al. saiu do meio do parágrafo, que ficava narrando outro estudo (o
+  problema que o orientador apontou no último parágrafo da subseção); ficou só a citação, como
+  fonte de que test smells crescem com o tamanho do teste;
+- a referência foi atualizada para a RQ2, onde agora está o número de tipos de test smells;
+- os resultados para LCOM e DIT saíram, por não servirem à comparação;
+- o binding não foi apresentado como diferença: Tahir usa convenção de nomes e static call graph
+  aplicados manualmente, e a fonte não diz como combina os dois.
+
+**Sobre "production classes":** mantido neste parágrafo, porque a unidade do estudo do Tahir é a
+classe ("production class–unit test pairs"). O comentário continua coberto pela pendência de
+terminologia.
+
+**Texto novo:**
+
+```latex
+Tahir et al.~\cite{tahir2016classfeatures} link production classes to their unit tests by
+naming convention and static call graph, and correlate metrics of the classes with the
+number of test smell types in the tests. Complexity metrics, such as cyclomatic complexity
+and weighted methods per class, are strong indicators of smelly tests. Among the
+explanations the authors offer is the size of the tests: a complex class may be tested by a
+large unit test, which has more chances of containing test smells. They do not control for
+test size, however, although test smells grow with it~\cite{martins2024diffusion}, so the
+association does not separate smellier tests from larger ones. Our study differs in the
+production side, the severity of code smells graded by developers instead of class metrics,
+and in the outcome: we divide test smells by the size of the tests, and report the number
+of test smell types with the effect of test size removed (Section~\ref{sec:res-rq2}).
+```
+
+**Mudanças:** parágrafo substituído no Overleaf e no repositório; os dois comentários do
+orientador neste parágrafo deixaram de aparecer na margem. Saíram das pendências os dois itens
+sobre o parágrafo do Tahir.
