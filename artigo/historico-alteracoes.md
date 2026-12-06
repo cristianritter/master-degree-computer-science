@@ -1192,3 +1192,47 @@ production code has smells of its own~\cite{vandeursen2001refactoring}.
 
 **Mudanças:** aplicadas no Overleaf e no repositório. A pendência "Introdução, origem da
 hipótese" sai da lista.
+
+---
+
+## 20. Introdução: edições diretas do orientador nas contribuições
+
+**Arquivo:** `sections/introduction.tex`, lista de contribuições.
+
+**Pedido do orientador:** não há comentário nem nota; são edições diretas no texto, sem cor,
+feitas pelo orientador no Overleaf em 2026-11-29 (histórico do Overleaf, jean.hauck, 19:14 e
+19:15). Por não terem comentário, não entraram na lista de pedidos e não tinham chegado ao
+repositório. Foram encontradas ao comparar todos os arquivos do Overleaf com o repositório: só a
+introdução divergia, e só nestes trechos.
+
+**Nossa proposta:** trazer as três edições para o repositório como estão no Overleaf.
+
+**Motivos:**
+
+- o Overleaf é a cópia definitiva, e as edições são do orientador;
+- a terceira troca "graded classes" por "graded production code". A entrada 16 manteve "class"
+  nas contribuições, por ser a nossa unidade de análise; esta edição é uma exceção feita pelo
+  próprio orientador e é aceitável porque a primeira contribuição é uma afirmação de novidade,
+  próxima do argumento geral. A segunda contribuição continua com "linking a class to every test
+  that references it", que descreve a medição.
+
+**Texto antigo:**
+
+```latex
+This paper makes four contributions:
+\begin{itemize}
+  \item To our knowledge, the first study relating the severity of code smells, as graded
+  by developers, to the test smells of the tests dedicated to the graded classes.
+```
+
+**Texto novo:**
+
+```latex
+This paper makes four main contributions:
+\begin{itemize}
+  \item To our knowledge, this is the first study relating the severity of code smells, as graded
+  by developers, to the test smells of the tests dedicated to the graded production code.
+```
+
+**Mudanças:** aplicadas só no repositório; o Overleaf já tinha este texto. Repositório e Overleaf
+ficam idênticos em todos os arquivos.
