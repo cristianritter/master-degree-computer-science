@@ -251,3 +251,47 @@ result, but about tests that, for the most part, do not test the class.}
 seção ainda começa pela RQ1, que é o achado de densidade. A ordem das RQs foi mantida porque
 a RQ1 é a pergunta principal; a inversão aparece no resumo, na introdução, na conclusão e nas
 caixas de resposta.
+
+---
+
+## 5. Referências às RQs no resumo, na introdução, na conclusão e nos trabalhos relacionados
+
+**Arquivos:** `main.tex` (conclusão), `sections/introduction.tex`, `sections/related.tex`.
+**Discussão:** consequência das entradas 3 e 4. Nenhum comentário do orientador foi removido;
+o comentário sobre o último parágrafo de *Test smells and production code* continua ancorado
+e passou a incluir o texto novo.
+
+**Conclusão (`main.tex`):** o tamanho dos testes passou a ser a RQ2 e a análise por smell
+faz parte da RQ1.
+
+```latex
+% antes
+disappears when test smells are divided by it (RQ3). Measured as density, test smells are
+not related to severity (RQ1). The data rule out a moderate or large association, but not
+a small one, and no individual test smell, nor any pair of code smell and test smell, is
+associated with severity either (RQ2).
+% depois
+disappears when test smells are divided by it (RQ2). Measured as density, test smells are
+not related to severity: the data rule out a moderate or large association, but not a
+small one, and no individual test smell, nor any pair of code smell and test smell, is
+associated with severity either (RQ1).
+```
+
+**Introdução:** a frase que resume as RQs.
+
+```latex
+% antes
+\FreposDet{} repositories. RQ1 asks whether code smell severity is associated with test
+smell density, RQ2 whether any individual test smell or pair of smells is, and RQ3 how the
+normalization of the outcome and the binding affect the answer.
+% depois
+\FreposDet{} repositories. RQ1 asks whether code smell severity is associated with test
+smell density, in aggregate and for individual test smells; RQ2 and RQ3 ask how the
+normalization of the outcome and the binding, respectively, affect the answer.
+```
+
+**Trabalhos relacionados:** "measurement decisions that our RQ3 examines
+(Section~\ref{sec:res-rq3})" virou "that our RQ2 and RQ3 examine (Sections~\ref{sec:res-rq2}
+and~\ref{sec:res-rq3})".
+
+O resumo não cita RQs por número e não mudou.
