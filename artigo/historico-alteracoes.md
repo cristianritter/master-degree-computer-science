@@ -10,10 +10,6 @@ cada proposta está em `resposta-comentarios-orientador.md`.
 Pontos que apareceram ao aplicar as mudanças e ainda não foram resolvidos. Cada um sai desta
 lista quando vira uma entrada do histórico.
 
-- **Introdução, origem da hipótese:** com van Deursen et al. no Background ("the presence of test
-  code smells may indicate that your production code has some bad smells"), a frase "A natural
-  expectation is that problematic production code is tested by problematic tests" pode citá-lo
-  junto com os estudos empíricos.
 - **Background, smells mais frequentes:** a nota do orientador pede os smells mais frequentes nos
   catálogos; ficou de fora por falta de fonte lida sobre frequência. Incluir se ele indicar uma.
 - **DOI do dataset (Zenodo ou Mendeley Data):** comentário do orientador na introdução. Depende
@@ -1137,3 +1133,62 @@ production code has smells of its own~\cite{vandeursen2001refactoring}.
 inserida antes de Related Work. Duas referências novas no `refs.bib` (Fowler 1999; Arcelli Fontana
 et al. 2016). A pendência do Background sai da lista; entram duas novas (citar van Deursen na
 introdução; smells mais frequentes).
+
+---
+
+## 19. Introdução: origem da hipótese em van Deursen et al.
+
+**Arquivos:** `sections/introduction.tex` (1º parágrafo) e `sections/related.tex` (Background).
+
+**Pedido:** não há comentário do orientador neste trecho; é a pendência aberta na entrada 18. Ao
+ler van Deursen et al. para o Background, encontramos a hipótese do nosso estudo no artigo que
+criou o conceito de test smell: "the presence of test code smells may indicate that your
+production code has some bad smells" (relatório técnico SEN-R0119 do CWI, seção final).
+
+**Nossa proposta:** citar essa origem na introdução, logo depois da "natural expectation", e
+tirar a mesma frase do fim do Background.
+
+**Motivos:**
+
+- a frase motiva a pergunta do estudo, então pertence à introdução: a expectativa deixa de ser
+  anônima e os estudos empíricos (Tahir, Tufano, Cai) entram em seguida como quem a testou;
+- van Deursen et al. falam de test smells indicando smells na produção, o sentido inverso da
+  nossa frase; como o estudo mede associação e não causa, os dois sentidos descrevem a mesma
+  relação;
+- mantê-la também no Background repetiria a mesma afirmação a menos de uma página, num artigo de
+  sete páginas; o Background fica com definições e catálogos;
+- a nota do orientador sobre diferenças e similaridades continua atendida no Background: test
+  smells são "bad smells" do código de teste, removidos por refatoração como os da produção
+  (similaridade), com um conjunto próprio de smells e refatorações específicas (diferença). Se o
+  orientador quiser a relação explícita no Background, ela pode voltar na próxima rodada.
+
+**Introdução, texto antigo:**
+
+```latex
+production code is tested by problematic tests. A few studies support this expectation,
+```
+
+**Introdução, texto novo:**
+
+```latex
+production code is tested by problematic tests. Van Deursen et al. raised it when they
+introduced test smells: the presence of test smells may indicate that the production code
+has smells of its own~\cite{vandeursen2001refactoring}. A few studies support this expectation,
+```
+
+**Background, texto antigo** (fim do parágrafo *Test smells*):
+
+```latex
+\texttt{ExampleInstrumentedTest}~\cite{peruma2020tsdetect}. Van Deursen et al. also raised
+the relation that this study examines: the presence of test smells may indicate that the
+production code has smells of its own~\cite{vandeursen2001refactoring}.
+```
+
+**Background, texto novo:**
+
+```latex
+\texttt{ExampleInstrumentedTest}~\cite{peruma2020tsdetect}.
+```
+
+**Mudanças:** aplicadas no Overleaf e no repositório. A pendência "Introdução, origem da
+hipótese" sai da lista.
