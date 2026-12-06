@@ -17,22 +17,34 @@ production class~\cite{tahir2016classfeatures} or the code smells detected in
 it~\cite{tufano2016nature,cai2026paired}. If the expectation holds, quality tools could
 link findings on both sides and guide their joint refactoring~\cite{cai2026paired}.
 
-These studies characterize the production side with metrics or with smells detected by a
-tool. We take the production side from a data set of developer judgments instead: is the
-severity of the code smells of a production class related to the test smells of the tests
-dedicated to it? MLCQ~\cite{madeyski2020mlcq} makes this question answerable. Its reviewers, \FrevisoresMlcq{} professional developers, graded the severity
-of four code smells in open-source Java projects, from none to critical, at a recorded
-commit. Unlike a binary label, a graded severity is information a team can use to decide
-where to look first.
+The relation matters because the two sides compound each other. Test smells weaken the
+tests that should protect production code: production code exercised by smelly tests is
+more defect-prone~\cite{spadini2018testsmells}. If the code that most needs refactoring is
+also the code with the weakest tests, refactoring it is riskier precisely where it is most
+needed, and the smells on one side could help find problems on the other. Whether the
+relation holds, however, is not settled, because two measurement choices can produce or
+hide it. Larger tests have more room for test smells, and test smells do grow with test
+size~\cite{martins2024diffusion}: if complex production code is tested by larger tests,
+smelly code will seem to have smelly tests even when its tests are no worse for their size.
+And a test may use a piece of code without testing it, so the way production code is
+linked to tests decides which tests are measured. The studies above do not control for
+test size, and it remains open whether problematic code is tested by worse tests or only by
+larger ones.
 
-We collected the test smells of the MLCQ repositories at the commit the reviewers saw,
-with JNose~\cite{virginio2020jnose}, and linked each annotated production class to the
-tests dedicated to it, auditing the binding for whether the class is the target of the
-test. Our primary outcome is test smell density, the number of occurrences divided by the
-size of the tests. The resulting data set has \FarquivosDet{} production files from
-\FreposDet{} repositories. RQ1 asks whether code smell severity is associated with test
-smell density, in aggregate and for individual test smells; RQ2 and RQ3 ask how the
-normalization of the outcome and the binding, respectively, affect the answer.
+From these problems emerges the primary research question of this work: what are the
+relationships between the code smells of a production class and the test smells of the
+tests dedicated to it? To answer it, we conducted an empirical study in four steps: (i) we
+took the code smells, with their severity, from MLCQ~\cite{madeyski2020mlcq}, in which
+\FrevisoresMlcq{} professional developers graded four code smells in open-source Java
+projects, from none to critical, at a recorded commit; (ii) we collected the test smells
+of the MLCQ repositories at the commit the reviewers saw, with
+JNose~\cite{virginio2020jnose}; (iii) we linked each graded class only to the tests
+dedicated to it, auditing whether the class is the target of the test; and (iv) we related
+severity to test smell density (RQ1) and examined how the normalization of the outcome
+(RQ2) and the binding (RQ3) affect the answer. Unlike a binary label, a graded severity is
+information a team can use to decide where to look first, and, to our knowledge, no study
+has related such judgments to the tests of the judged code. The resulting data set has
+\FarquivosDet{} production files from \FreposDet{} repositories.
 
 A count of test smells, without dividing by the size of the tests, grows with code smell
 severity, in the direction reported by earlier studies. Part of this association, however,

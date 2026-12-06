@@ -358,3 +358,103 @@ Saiu o parágrafo sobre a confiabilidade de um "none" isolado (quantas vezes um 
 revisor se manteve quando a amostra foi revisada de novo). Esses números não eram usados em
 outro lugar do artigo e continuam na folha de fatos e no pacote de replicação. A palavra
 "circular" foi mantida porque a seção de ameaças remete a ela.
+
+---
+
+## 7. Introdução: o problema e a pergunta principal
+
+**Arquivo:** `sections/introduction.tex`, do segundo parágrafo até a frase que apresenta as RQs.
+**Discussão:** o comentário sobre o "problema" pouco claro e as notas que o
+orientador escreveu em vermelho no próprio texto da introdução.
+
+**Comentário do orientador** em `resposta-comentarios-orientador.md`, no trecho "Introdução e
+título":
+
+> Deixei outras sugestões na introdução, especialmente em relação à estrutura argumentativa. Acho que ainda falta deixar um pouco mais claro o "problema"
+
+**Notas do orientador no texto da introdução** (em vermelho, removidas do texto e copiadas aqui
+literalmente):
+
+> Acho muito cedo na introdução para já apresentar o que você fez, ou como fez. Me parece que para o leitor, ainda não está suficientemente claro qual é o problema decorrente dessa relação entre code-smells e test smells. Sugiro incluir aqui um parágrafo delineando claramente o problema dos code-smells e test smells e suas implicações conjuntas.
+
+> Na sequência incluir um parágrafo que inicie com uma frase do tipo: "From this set of identified problems emerges the primary research question of this work: 'What are the relationships between the production code smells and the test smells of the tests dedicated to it?'. To answer this research question, we conducted an empirical study, beginning with (i) the selection of a dataset of production code smells; (ii) the creation of a dataset of test smells derived from it; (iii) the execution of...; followed by (iv)... [ir explicando brevemente a lista dos passos metodológicos que estão lá na seção de metodologia ...] "
+
+**O que mudou:**
+
+- **Problema (novo 2º parágrafo).** Atende à primeira nota: primeiro as implicações conjuntas
+  (test smells enfraquecem os testes que protegem o código de produção, e código exercitado por
+  testes com smells é mais propenso a defeitos, segundo Spadini et al.); depois por que a relação
+  é difícil de medir (o tamanho dos testes e a ligação entre código e testes). O parágrafo não
+  discute estudos específicos, que ficam para os trabalhos relacionados; a pergunta em aberto
+  é se código problemático é testado por testes piores ou só por testes maiores. Isso motiva a
+  RQ2 (normalização) e a RQ3 (binding).
+- **Pergunta principal e passos (novo 3º parágrafo).** Segue o formato da segunda nota: "From
+  these problems emerges the primary research question…", com a mesma redação da metodologia, e
+  os passos (i) a (iv). As RQs passam a aparecer no passo (iv), e a frase separada que as
+  apresentava saiu.
+- **Saiu** a frase "The literature has been characterizing the production code side with metrics
+  or with smells detected by a tool", que apresentava o MLCQ por contraste com as ferramentas de
+  detecção. O MLCQ agora se justifica por si mesmo (a severidade graduada ajuda a decidir onde
+  olhar primeiro) e pela novidade (nenhum estudo relacionou esses julgamentos aos testes).
+- **Não mudou** o 1º parágrafo, com as edições do orientador ("production code", "recent studies"),
+  nem os parágrafos de resultados e contribuições.
+
+**Texto anterior** (com as edições e notas do orientador):
+
+```latex
+\textcolor{red}{The literature has been characterizing} the production code side with metrics or with smells detected by a
+tool. 
+
+We take the production side from a data set of developer judgments instead: is the
+severity of the code smells of a production class related to the test smells of the tests
+dedicated to it? MLCQ~\cite{madeyski2020mlcq} makes this question answerable. Its reviewers, \FrevisoresMlcq{} professional developers, graded the severity
+of four code smells in open-source Java projects, from none to critical, at a recorded
+commit. Unlike a binary label, a graded severity is information a team can use to decide
+where to look first.
+
+\textcolor{red}{Acho muito cedo na introdução para já apresentar o que você fez, ou como fez. Me parece que para o leitor, ainda não está suficientemente claro qual é o problema decorrente dessa relação entre code-smells e test smells. Sugiro incluir aqui um parágrafo delineando claramente o problema dos code-smells e test smells e suas implicações conjuntas.}
+
+\textcolor{red}{Na sequência incluir um parágrafo que inicie com uma frase do tipo: "From this set of identified problems emerges the primary research question of this work: 'What are the relationships between the production code smells and the test smells of the tests dedicated to it?'. To answer this research question, we conducted an empirical study, beginning with (i) the selection of a dataset of production code smells; (ii) the creation of a dataset of test smells derived from it; (iii) the execution of...; followed by (iv)... [ir explicando brevemente a lista dos passos metodológicos que estão lá na seção de metodologia ...] " }
+
+We collected the test smells of the MLCQ repositories at the commit the reviewers saw,
+with JNose~\cite{virginio2020jnose}, and linked each annotated production class to the
+tests dedicated to it, auditing the binding for whether the class is the target of the
+test. Our primary outcome is test smell density, the number of occurrences divided by the
+size of the tests. The resulting data set has \FarquivosDet{} production files from
+\FreposDet{} repositories. RQ1 asks whether code smell severity is associated with test
+smell density, in aggregate and for individual test smells; RQ2 and RQ3 ask how the
+normalization of the outcome and the binding, respectively, affect the answer.
+```
+
+**Texto novo:**
+
+```latex
+The relation matters because the two sides compound each other. Test smells weaken the
+tests that should protect production code: production code exercised by smelly tests is
+more defect-prone~\cite{spadini2018testsmells}. If the code that most needs refactoring is
+also the code with the weakest tests, refactoring it is riskier precisely where it is most
+needed, and the smells on one side could help find problems on the other. Whether the
+relation holds, however, is not settled, because two measurement choices can produce or
+hide it. Larger tests have more room for test smells, and test smells do grow with test
+size~\cite{martins2024diffusion}: if complex production code is tested by larger tests,
+smelly code will seem to have smelly tests even when its tests are no worse for their size.
+And a test may use a piece of code without testing it, so the way production code is
+linked to tests decides which tests are measured. The studies above do not control for
+test size, and it remains open whether problematic code is tested by worse tests or only by
+larger ones.
+
+From these problems emerges the primary research question of this work: what are the
+relationships between the code smells of a production class and the test smells of the
+tests dedicated to it? To answer it, we conducted an empirical study in four steps: (i) we
+took the code smells, with their severity, from MLCQ~\cite{madeyski2020mlcq}, in which
+\FrevisoresMlcq{} professional developers graded four code smells in open-source Java
+projects, from none to critical, at a recorded commit; (ii) we collected the test smells
+of the MLCQ repositories at the commit the reviewers saw, with
+JNose~\cite{virginio2020jnose}; (iii) we linked each graded class only to the tests
+dedicated to it, auditing whether the class is the target of the test; and (iv) we related
+severity to test smell density (RQ1) and examined how the normalization of the outcome
+(RQ2) and the binding (RQ3) affect the answer. Unlike a binary label, a graded severity is
+information a team can use to decide where to look first, and, to our knowledge, no study
+has related such judgments to the tests of the judged code. The resulting data set has
+\FarquivosDet{} production files from \FreposDet{} repositories.
+```
