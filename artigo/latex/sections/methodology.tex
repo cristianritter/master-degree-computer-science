@@ -9,23 +9,23 @@
 \subsection{Research Questions}
 \label{sec:rqs}
 
-We ask whether the production classes that professional developers perceive as smelly are
-tested by worse tests. We operationalize ``worse tests'' as test smells detected by a
-static tool, and ``perceived as smelly'' as the severity that reviewers assigned to the
-class in a curated code smell data set.
+Our primary research question is: what are the relationships between the code smells of a
+production class and the test smells of the tests dedicated to it? The code smells, with
+their severity, come from an existing data set, MLCQ~\cite{madeyski2020mlcq}; the test
+smells are detected with a static analysis tool, JNose~\cite{virginio2020jnose}.
 
 \begin{description}
-  \item[RQ1] Is the perceived severity of code smells in a production class associated
-  with the test smell density of the tests dedicated to that class?
-  \item[RQ2] Is any individual test smell, or any pair of code smell and test smell,
-  associated with perceived severity?
-  \item[RQ3] How do the choices of outcome normalization and of test-to-code binding
-  change the answer to RQ1?
+  \item[RQ1] Is the severity of the code smells of a production class associated with
+  the density of test smells in the tests dedicated to it?
+  \item[RQ2] What is the impact of outcome normalization on this relationship?
+  \item[RQ3] What is the impact of the test-to-code binding strategy on this
+  relationship?
 \end{description}
 
-RQ1 is the main question and is answered with three operationalizations
-(Section~\ref{sec:analysis}). RQ2 checks whether a null aggregate result hides opposite
-effects of individual smells. RQ3 makes explicit two measurement decisions: whether test
+RQ1 is the main question. We answer it for all test smells together, with three
+operationalizations (Section~\ref{sec:analysis}), and for each test smell and each pair of
+code smell and test smell, which shows whether an aggregate result hides opposite effects
+of individual smells. RQ2 and RQ3 make explicit two measurement decisions: whether test
 smells are divided by test size, which in our data decides whether a small association
 appears, and which tests are linked to a class, which decides what is being measured.
 
@@ -121,8 +121,9 @@ from that name. The two smells that compare the test against its production clas
 Test and Lazy Test, are therefore mostly missed: their rate drops \FquedaEager{} and
 \FquedaLazy{} in these files, while General Fixture, which reads only the test, is stable.
 This affects \FclassesAninhadas{} test
-classes (\FpctClassesAninhadas{}). We keep these classes and flag them; RQ2 and the
-sensitivity analyses report results with and without them.
+classes (\FpctClassesAninhadas{}). We keep these classes and flag
+them; the per-smell analysis of RQ1 and the sensitivity analyses report results with and
+without them.
 
 \subsection{Test-to-Code Binding}
 \label{sec:binding}
@@ -177,15 +178,15 @@ named after the class that never references it. The extended branch has a precis
 broad one (\FprecisaoHumanaAmpAmploInf{} to \FprecisaoHumanaAmpAmploSup{} if every
 undecided pair is counted as wrong or as right): a static reference identifies the classes
 a test \emph{exercises}, not the class it \emph{tests}. We therefore treat the two
-branches as answering different questions. The deterministic branch answers RQ1; the
-extended branch is reported for RQ3, as the answer one would get by conflating the two
+branches as answering different questions. The deterministic branch answers RQ1 and RQ2;
+the extended branch is reported for RQ3, as the answer one would get by conflating the two
 constructs.
 
 \subsection{Outcome Variables}
 \label{sec:outcomes}
 
 For each production file we sum, over its linked test classes, the occurrences of each
-test smell. RQ1 uses three outcomes:
+test smell. We use three outcomes:
 
 \begin{itemize}
   \item \emph{raw}: the total number of test smell occurrences;
@@ -195,9 +196,10 @@ test smell. RQ1 uses three outcomes:
   once.
 \end{itemize}
 
-Raw and distinct grow with the size of the test. Density is our primary outcome because
-it isolates the quality of the test from its size: its correlation with test size is
-\FrhoDensidadeTamanho{}, against \FrhoBrutoTamanho{} for the raw count.
+Raw and distinct grow with the size of the test. Density is our primary outcome, the one
+RQ1 asks about, because it isolates the quality of the test from its size: its correlation
+with test size is \FrhoDensidadeTamanho{}, against \FrhoBrutoTamanho{} for the raw count.
+RQ2 compares the three outcomes.
 
 The denominator of density is the member count that JNose reports for the class
 (methods, fields, constructors, and nested types), not the number of test methods. We
@@ -212,22 +214,18 @@ The variables are far from normal: most files have zero occurrences of most smel
 therefore use rank-based statistics throughout.
 
 \paragraph{RQ1}
-Spearman's $\rho$ between each outcome and the aggregate label, with average ranks for
-ties and 95\% confidence intervals from Fisher's $z$ transformation. To quantify the role of test size, we also
-report the partial Spearman correlation controlling for the member count of the tests,
-and the correlation of the label itself with test size. As a second operationalization,
-we compare files whose label was confirmed by the reviewers' majority
+Spearman's $\rho$ between density and the aggregate label, with average ranks for ties
+and 95\% confidence intervals from Fisher's $z$ transformation. As a second
+operationalization, we compare files whose label was confirmed by the reviewers' majority
 (\FnConfirmados{} files) with clean files (\FnLimpos{}) using the Mann--Whitney $U$ test,
-with the rank-biserial correlation as effect size; in each comparison, the $p$-values of the
-three outcomes are adjusted with Benjamini--Hochberg. As a third, we compare confirmed files
+with the rank-biserial correlation as effect size. As a third, we compare confirmed files
 with files that were flagged but not confirmed (\FnDisputados{}). This last comparison is
 the only one immune to the sampling design of MLCQ, since both groups were flagged and
 routed to the cross-check.
 
-\paragraph{RQ2}
-Spearman's $\rho$ for each test smell, in raw and density form, against the aggregate
-label; and for each pair of code smell and test smell, in density form, against the
-severity of that code smell. Default Test does not occur in any analyzed file and is
+For individual smells, we compute Spearman's $\rho$ for each test smell, in raw and density
+form, against the aggregate label; and for each pair of code smell and test smell, in
+density form, against the severity of that code smell. Default Test does not occur in any analyzed file and is
 excluded as a constant. In the cells of Eager Test and Lazy Test, we use only the files
 without nested classes, the ones these two smells are measured correctly in. We adjust $p$-values with
 Benjamini--Hochberg~\cite{benjamini1995fdr} within three families: the per-smell tests on
@@ -235,11 +233,21 @@ all files, the same tests on the files without nested classes, and the code smel
 test smell cells. The first two are kept apart because they ask the same questions of
 nearly the same files; pooling them would count each hypothesis twice.
 
+\paragraph{RQ2}
+The three analyses of RQ1, repeated for the raw and distinct outcomes; in each comparison,
+the $p$-values of the three outcomes are adjusted with Benjamini--Hochberg. To quantify
+the role of test size, we also report the partial Spearman correlation controlling for the
+member count of the tests, and the correlation of the label itself with test size.
+
+\paragraph{RQ3}
+The analyses of RQ1 and RQ2, repeated in the extended branch, read together with the
+precision of each branch in the audit (Section~\ref{sec:binding}).
+
 \paragraph{Power and equivalence}
 A null result is only informative if the design could have detected an effect. With the
 \FarquivosDet{} files of the deterministic branch, a two-sided test at $\alpha = 0.05$ has 80\% power to detect
 $|\rho| \geq$ \FrDetectavelDet{}; every one of these files has an aggregate label. The code
-smell $\times$ test smell cells of RQ2 use only the files judged for that code smell
+smell $\times$ test smell cells of RQ1 use only the files judged for that code smell
 (\FnCelulaMinDet{} to \FnCelulaMaxDet{}), so their detectable effect is larger. Beyond
 power, we report the largest effect compatible with the data, i.e., the bound of the 90\%
 confidence interval farthest from zero (the interval that corresponds to the equivalence

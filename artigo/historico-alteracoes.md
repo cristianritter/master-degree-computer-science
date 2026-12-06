@@ -68,3 +68,120 @@ tamanho e binding vem antes da conclusão de que a relação é no máximo peque
   \item Evidence that, once test size is accounted for, this relation is at most small:
   code smell severity cannot stand in for an assessment of the tests themselves.
 ```
+
+---
+
+## 3. Metodologia: pergunta principal e RQs
+
+**Arquivo:** `sections/methodology.tex`, subseção *Research Questions* e, por consequência,
+*Outcome Variables*, *Analysis* e uma frase do binding.
+**Discussão:** itens 1 a 5 de `resposta-comentarios-orientador.md`.
+
+**Comentários do orientador na metodologia:**
+
+No trecho "We ask whether the production classes that professional developers perceive as smelly are…" (jean.hauck, 2026-11-16):
+
+> A proposta é boa, mas me soa um pouco informal, dependendo do evento que você irá submeter. Sugiro uma abordagem mais tradicional: para a pergunta de pesquisa: "Our primary research question is: 'What is the relationship between test smells detected in test source code and the code smells present in the source code being tested?' The source code containing code smells comes from an existing dataset, while the test smells are detected using a static analysis tool."
+
+No trecho "\item[RQ1] Is the perceived severity of code smells in a production class associated % wit…" (jean.hauck, 2026-11-16):
+
+> Penso que devemos reduzir a complexidade do discurso no artigo, reduzindo essa questão da perceived severity, pois podemos considerar o dataset de code-smells como um ground-truth para a tua pesquisa. As limitações daquele dataset são definidas no escopo do paper que o descreve. Quem tiver curiosidade para saber as eventuais limitações daquele dataset pode obter no paper original
+
+No trecho "\item[RQ1] Is the density of code smells perceived in application source code associated w…" (jean.hauck, 2026-11-16):
+
+> Sugestão de redação
+
+No trecho "\item[RQ2] Is any individual test smell, or any pair of code smell and test smell, associa…" (jean.hauck, 2026-11-16):
+
+> Não entendi muito bem a diferença desta pergunta em relação à pergunta anterior
+
+No trecho "\item[RQ3] How do the choices of outcome normalization and of test-to-code binding change…" (jean.hauck, 2026-11-16):
+
+> Sugiro separar em duas RQs: "What is the impact of result normalization on the relationship between code smells and test smells?
+>
+> What is the impact of the test-to-code binding strategy on the relationship between code smells and test smells?"
+
+No trecho "RQ2 checks whether a null aggregate result hides opposite effects of individual smells." (jean.hauck, 2026-11-16):
+
+> Ainda não entendo muito bem a RQ2 em relação à RQ1. Essa análise já não estaria dentro da RQ1?
+
+**Respostas do orientador às propostas** (comentários em `resposta-comentarios-orientador.md`):
+
+- item 1 (pergunta principal): "Sugestão: "What are the relationships between the production code smells and the test smells of the tests dedicated to it?""
+- item 3 (nova RQ1): "Excelente!"
+- item 4 (juntar a RQ2 à RQ1): "Vale testar como ficaria desta forma no texto"
+- item 5 (três RQs): "Ótimo!"
+- resumo das mudanças: "Acho que a princípio é isso mesmo. Conversamos com calma na reunião"
+
+**Texto anterior** (com as edições do orientador):
+
+```latex
+We ask whether the production classes that professional developers perceive as smelly are
+tested by worse tests. We operationalize ``worse tests'' as test smells detected by a
+static tool, and ``perceived as smelly'' as the severity that reviewers assigned to the
+class in a curated code smell data set.
+
+\begin{description}
+  % \item[RQ1] Is the perceived severity of code smells in a production class associated
+  % with the test smell density of the tests dedicated to that class?
+  \item[RQ1] Is the density of code smells perceived in application source code associated with the density of test smells in the tests dedicated to that same source code?
+  \item[RQ2] Is any individual test smell, or any pair of code smell and test smell,
+  associated with perceived severity?
+  \item[RQ3] How do the choices of outcome normalization and of test-to-code binding
+  change the answer to RQ1?
+\end{description}
+
+RQ1 is the main question and is answered with three operationalizations
+(Section~\ref{sec:analysis}). RQ2 checks whether a null aggregate result hides opposite
+effects of individual smells. RQ3 makes explicit the two measurement decisions that, in
+our data, decide whether an association appears at all.
+```
+
+**Texto novo:**
+
+```latex
+Our primary research question is: what are the relationships between the code smells of a
+production class and the test smells of the tests dedicated to it? The code smells, with
+their severity, come from an existing data set, MLCQ~\cite{madeyski2020mlcq}; the test
+smells are detected with a static analysis tool, JNose~\cite{virginio2020jnose}.
+
+\begin{description}
+  \item[RQ1] Is the severity of the code smells of a production class associated with
+  the density of test smells in the tests dedicated to it?
+  \item[RQ2] What is the impact of outcome normalization on this relationship?
+  \item[RQ3] What is the impact of the test-to-code binding strategy on this
+  relationship?
+\end{description}
+
+RQ1 is the main question. We answer it for all test smells together, with three
+operationalizations (Section~\ref{sec:analysis}), and for each test smell and each pair of
+code smell and test smell, which shows whether an aggregate result hides opposite effects
+of individual smells. RQ2 and RQ3 make explicit two measurement decisions: whether test
+smells are divided by test size, which in our data decides whether a small association
+appears, and which tests are linked to a class, which decides what is being measured.
+```
+
+**O que mudou, além do trecho acima:**
+
+- A antiga RQ2 (análise por test smell e por par code smell × test smell) passou a fazer
+  parte da RQ1, como o orientador sugeriu. A pergunta da RQ1 não menciona isso, para não
+  ficar composta; a frase que explica as RQs anuncia a análise por smell.
+- A antiga RQ3 foi dividida em RQ2 (normalização) e RQ3 (binding), com as redações
+  aprovadas no item 5.
+- Para a nova RQ2 não repetir o que a RQ1 já mostrava, a análise do tamanho dos testes saiu
+  da RQ1 e foi para a RQ2. Na subseção *Analysis*:
+  - **RQ1** agora tem a densidade (correlação de Spearman, confirmados × limpos,
+    confirmados × disputados) e a análise por smell e por par;
+  - **RQ2** tem as mesmas análises para os desfechos *raw* e *distinct*, o ajuste de
+    Benjamini–Hochberg entre os três desfechos, a correlação parcial controlando o tamanho e
+    a correlação do rótulo com o tamanho;
+  - **RQ3** repete as análises da RQ1 e da RQ2 no ramo estendido, lidas junto com a
+    precisão da auditoria.
+- Em *Outcome Variables*, "RQ1 uses three outcomes" virou "We use three outcomes": a RQ1
+  usa a densidade e a RQ2 compara as três.
+- Referências às RQs atualizadas: "RQ2 and the sensitivity analyses" virou "the per-smell
+  analysis of RQ1 and the sensitivity analyses"; "the deterministic branch answers RQ1"
+  virou "answers RQ1 and RQ2"; "cells of RQ2" virou "cells of RQ1" no parágrafo de poder.
+- "Perceived" saiu das RQs. O resto da redução de "perceived severity" (justificativa do
+  rótulo contínuo, título) ainda será feito, como no item 2.
+- Nenhum número nem análise mudou: só a organização entre as RQs.
