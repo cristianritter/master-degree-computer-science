@@ -34,8 +34,8 @@ links where they are followed. Our deterministic branch relies on them
 (Section~\ref{sec:binding}).
 
 \paragraph{Test smells and production code}
-Several studies relate test smells to the production code their tests exercise. We
-discuss the closest ones in turn.
+A few studies relate test smells to the production code their tests exercise; we discuss
+them in turn.
 
 Tahir et al.~\cite{tahir2016classfeatures} link production classes to their unit tests by
 naming convention and static call graph, and correlate metrics of the classes with the
@@ -75,10 +75,16 @@ what is related: Cai relates the presence of detected smell types, whereas we re
 severity of class-level code smells (Blob, Data Class, Feature Envy, and Long Method), as
 graded by the MLCQ reviewers, to the density of test smells in the dedicated tests.
 
-In these studies, the reported associations involve detected smells tied to size and
-complexity, and none of them controls for the size of the tests. Such a control has
-precedent in the study of test smells: Spadini et al.~\cite{spadini2018testsmells} find
-that production code exercised by smelly tests is more defect-prone, also when the
-size of the tests is controlled. The control for test size and the binding are the two
-measurement decisions that our RQ2 and RQ3 examine (Sections~\ref{sec:res-rq2}
-and~\ref{sec:res-rq3}).
+Based on this analysis of related work, data sets of developer judgments of code smells
+have been used mainly as ground truth for detection, and work on test smells has provided
+detectors and strategies to link tests to the production code they test. Few studies,
+however, directly relate the test smells of a test to the code smells of the production code
+it exercises, and the limited research that does is restricted in three ways: the production
+side is measured by metrics or by smells detected by a tool, not by developer judgments; the
+outcome is the presence or number of test smells, with no reported control for the size of
+the tests, although such a control has precedent~\cite{spadini2018testsmells}; and none of
+these studies examines how the choice of binding affects the association. This work relates
+the severity of code smells, as graded by developers, to the density of test smells in the
+tests dedicated to each class, and examines the two measurement decisions that the previous
+studies leave open: the normalization of the outcome (RQ2) and the binding between tests and
+production code (RQ3).

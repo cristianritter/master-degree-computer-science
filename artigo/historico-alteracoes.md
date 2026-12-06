@@ -10,11 +10,6 @@ cada proposta está em `resposta-comentarios-orientador.md`.
 Pontos que apareceram ao aplicar as mudanças e ainda não foram resolvidos. Cada um sai desta
 lista quando vira uma entrada do histórico.
 
-- **Trabalhos relacionados, último parágrafo de *Test smells and production code*:** a frase
-  "In these studies, the reported associations involve detected smells tied to size and
-  complexity" generaliza além das fontes (Cai trabalha com smells como Long Statement e Magic
-  Number, que não são de tamanho nem de complexidade). Revisar ao reescrever o parágrafo final
-  da seção.
 - **Introdução, 1º parágrafo:** as edições do orientador ("production code" no lugar de
   "classes", "recent studies", "have supported expectation") estão só no Overleaf; o repositório
   tem a versão anterior. Na edição falta "this" em "have supported [this] expectation". Resolver
@@ -29,14 +24,9 @@ lista quando vira uma entrada do histórico.
   páginas do evento; conversar com o orientador.
 - **DOI do dataset (Zenodo ou Mendeley Data):** comentário do orientador na introdução. Depende
   da publicação do pacote de replicação; em submissão anônima, usar um link anonimizado.
-- **"Several studies" × "limited number of studies":** o parágrafo de abertura dos trabalhos
-  relacionados diz que poucos estudos tratam da relação; a introdução ("Several studies support
-  it") e a abertura da subseção dos estudos mais próximos ("Several studies relate…") dizem o
-  contrário. Harmonizar; na subseção, ao reescrever os parágrafos dos estudos.
-- **Parágrafo de síntese dos trabalhos relacionados:** dizer que nos três estudos (Tahir, Tufano,
-  Cai) o lado da produção é medido por métricas ou por smells detectados por ferramenta, e no
-  nosso por smells julgados por desenvolvedores. A diferença foi tirada do parágrafo do Tufano
-  para não repetir em cada estudo.
+- **"Several studies" na introdução:** a introdução ainda diz "Several studies support it",
+  enquanto os trabalhos relacionados dizem que poucos estudos tratam da relação. Harmonizar junto
+  com o 1º parágrafo da introdução.
 
 ---
 
@@ -768,3 +758,75 @@ graded by the MLCQ reviewers, to the density of test smells in the dedicated tes
 **Mudanças:** parágrafo substituído no Overleaf e no repositório; os comentários do orientador
 neste parágrafo deixaram de aparecer na margem. A pendência sobre o parágrafo de síntese continua:
 lá a diferença "julgados × detectados" deve ser tratada para os três estudos juntos.
+
+---
+
+## 13. Trabalhos relacionados: parágrafo final
+
+**Arquivo:** `sections/related.tex`, fim da seção e abertura da subseção *Test smells and
+production code*.
+
+**Pedido do orientador (resumo):** terminar com uma discussão das limitações e diferenças dos
+estudos, mas o último parágrafo estava confuso: parecia uma conclusão e acabava incluindo outro
+estudo (Spadini). Em nota no texto, pediu um parágrafo final no formato clássico ("Based on an
+analysis of related work…"). Comentário no parágrafo:
+
+- "Acho bem legal terminar cada subseção com uma breve discussão das limitações e diferenças dos outros estudos para o teu. Mas, ficou um pouco confuso este último parágrafo. Parece fazer uma conclusão da subseção, mas acaba incluindo outro estudo que parece ser mais um trabalho relacionado ao final."
+
+**Texto anterior** (parágrafo com as edições do orientador e a nota dele em vermelho):
+
+```latex
+In these studies, the reported associations involve detected smells tied to size and
+complexity, and none of them controls for the size of the tests. Such a control of the size of the tests has
+precedent in the study of test smells, as Spadini et al.~\cite{spadini2018testsmells} find
+that production code exercised by smelly tests is more defect-prone, also when the
+size of the tests is controlled. The control for test size and the binding are the two
+measurement decisions that our RQ2 and RQ3 examine (Sections~\ref{sec:res-rq2}
+and~\ref{sec:res-rq3}).
+
+\textcolor{red}{Incluir aqui um parágrafo final discutindo os demais trabalhos em geral. Sugiro incluir algo no formato clássico: "Based on an analysis of related work, it can be observed that most studies address ..., while others focus on ... . However, despite the importance of potential relationships between code smells in production code and those in test code, few studies directly address these connections. The limited research that does explore this topic is restricted to ..., whereas this work specifically examines ... and offers the following contributions: ... . ..."}
+```
+
+**Nossa proposta:** um único parágrafo no formato da nota: o que a maioria dos trabalhos faz, o
+que poucos fazem, as limitações desses poucos e o que este trabalho faz.
+
+**Motivos:**
+
+- o Spadini ficou só como citação ("such a control has precedent"), como o Martins no parágrafo
+  do Tahir, e deixou de parecer mais um trabalho relacionado no fim;
+- a generalização "detected smells tied to size and complexity" saiu, por não valer para o Cai; a
+  limitação passou a ser como o lado da produção é medido (métricas no Tahir, DECOR no Tufano,
+  DesigniteJava no Cai), o que vale para os três;
+- "no reported control" em vez de "none controls": o Tahir diz explicitamente que não controla, e
+  os outros dois não mencionam controle algum;
+- o binding como limitação comum: nenhum dos três compara estratégias de binding;
+- a lista de contribuições pedida no fim do modelo não foi repetida, porque já está no fim da
+  introdução; a última frase diz o que o trabalho examina e liga às RQs.
+
+**Mudança auxiliar:** a abertura da subseção dizia "Several studies relate test smells to the
+production code their tests exercise. We discuss the closest ones in turn." e passou a "A few studies relate test smells to the production code their tests exercise; we discuss them in turn.",
+para não contradizer o "limited number of studies" da abertura da seção e o "Few studies" da
+síntese.
+
+**Texto novo:**
+
+```latex
+Based on this analysis of related work, data sets of developer judgments of code smells
+have been used mainly as ground truth for detection, and work on test smells has provided
+detectors and strategies to link tests to the production code they test. Few studies,
+however, directly relate the test smells of a test to the code smells of the production code
+it exercises, and the limited research that does is restricted in three ways: the production
+side is measured by metrics or by smells detected by a tool, not by developer judgments; the
+outcome is the presence or number of test smells, with no reported control for the size of
+the tests, although such a control has precedent~\cite{spadini2018testsmells}; and none of
+these studies examines how the choice of binding affects the association. This work relates
+the severity of code smells, as graded by developers, to the density of test smells in the
+tests dedicated to each class, and examines the two measurement decisions that the previous
+studies leave open: the normalization of the outcome (RQ2) and the binding between tests and
+production code (RQ3).
+```
+
+**Mudanças:** parágrafo e nota substituídos no Overleaf; no repositório, o parágrafo substituído
+(a nota só existia no Overleaf). O comentário do orientador no parágrafo deixou de aparecer na
+margem. Saíram das pendências a generalização "tied to size and complexity" e a do parágrafo de
+síntese; a de "Several studies" ficou restrita à introdução.
