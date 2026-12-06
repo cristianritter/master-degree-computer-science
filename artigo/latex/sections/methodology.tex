@@ -49,8 +49,8 @@ repositories of the code smell data set, at the commit the reviewers saw
 
 MLCQ~\cite{madeyski2020mlcq} contains \FrevisoesMlcq{} reviews by \FrevisoresMlcq{}
 professional developers of \FamostrasMlcq{} code samples from open-source Java projects.
-Each review grades one sample for two smells at once: blob and data class for classes,
-feature envy and long method for methods. The grade is a severity on the scale none,
+Each review grades one sample for two smells at once: Blob and Data Class for classes,
+Feature Envy and Long Method for methods. The grade is a severity on the scale none,
 minor, major, critical, which we code from zero to \FescalaMax{}. Our unit of label is
 therefore the pair (sample, smell); \FamostrasUmSmell{} samples were graded for only one
 of their two smells, so MLCQ has \FunidadesMlcq{} such units.
@@ -68,7 +68,7 @@ none.
 \paragraph{Label used}
 We avoid any threshold and use the mean severity of the reviewers of each unit as a
 continuous label. A production file may hold several samples of the same smell (e.g.,
-several methods judged for long method); the file's severity for that smell is the
+several methods judged for Long Method); the file's severity for that smell is the
 largest among them. The aggregate label of the file, used in RQ1, is the largest severity
 among the smells it was judged for, i.e., the severity of its most severe smell. Smells for
 which a file was not judged remain missing and are never treated as zero.

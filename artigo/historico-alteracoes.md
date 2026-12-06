@@ -1236,3 +1236,93 @@ This paper makes four main contributions:
 
 **Mudanças:** aplicadas só no repositório; o Overleaf já tinha este texto. Repositório e Overleaf
 ficam idênticos em todos os arquivos.
+
+---
+
+## 21. Revisão de consistência após as entradas 1 a 20
+
+**Arquivos:** `sections/introduction.tex`, `sections/related.tex`, `sections/methodology.tex`.
+
+**Pedido:** não há comentário do orientador; é uma revisão do artigo inteiro, feita depois das
+mudanças das entradas 1 a 20, para ver se alguma delas deixou o texto inconsistente.
+
+**Nossa proposta e motivos:**
+
+1. **Roteiro da introdução:** o último parágrafo listava as seções a partir de Related Work; com o
+   Background (entrada 18), a seção II passou a ser o Background e precisava aparecer no roteiro.
+2. **Parágrafo de Cai:** dizia "class-level code smells (Blob, Data Class, Feature Envy, and Long
+   Method)", o que contradiz o Background e a metodologia: dois desses smells são de classe e
+   dois de método. O erro já existia, mas o Background o deixou visível.
+3. **Grafia dos smells na metodologia:** estava em minúsculas ("blob and data class…"), enquanto
+   o Background e os trabalhos relacionados usam iniciais maiúsculas, como a literatura.
+4. **Síntese dos trabalhos relacionados:** dizia que o trabalho sobre test smells forneceu
+   "detectors and strategies to link tests"; os detectores (tsDetect, JNose) saíram dos trabalhos
+   relacionados e foram para o Background (entrada 18), então a síntese passa a citar só o que a
+   seção discute.
+
+**Conferido e mantido:** "A few studies" no resumo, na introdução e nos trabalhos relacionados;
+a escala e os quatro smells do MLCQ entre introdução, Background e metodologia; os 19 test smells
+do tsDetect e os 20 da configuração padrão do JNose ("reuses and extends"); "graded production
+code" na 1ª contribuição e "each judged class" na 4ª (entrada 20); van Deursen et al. citados na
+introdução como origem da hipótese antes de o Background defini-los.
+
+**Mudanças (texto antigo → novo):**
+
+`sections/introduction.tex`:
+
+```latex
+Section~\ref{sec:related} discusses related work, Section~\ref{sec:design} describes the
+study design,
+```
+
+```latex
+Section~\ref{sec:background} introduces code smells and test smells,
+Section~\ref{sec:related} discusses related work, Section~\ref{sec:design} describes the
+study design,
+```
+
+`sections/related.tex`:
+
+```latex
+severity of class-level code smells (Blob, Data Class, Feature Envy, and Long Method), as
+```
+
+```latex
+severity of four code smells (Blob, Data Class, Feature Envy, and Long Method), as
+```
+
+`sections/related.tex`:
+
+```latex
+work on test smells has provided
+detectors and strategies to link tests to the production code they test.
+```
+
+```latex
+work on test smells has provided
+strategies to link tests to the production code they test.
+```
+
+`sections/methodology.tex`:
+
+```latex
+blob and data class for classes,
+feature envy and long method for methods.
+```
+
+```latex
+Blob and Data Class for classes,
+Feature Envy and Long Method for methods.
+```
+
+`sections/methodology.tex`:
+
+```latex
+several methods judged for long method);
+```
+
+```latex
+several methods judged for Long Method);
+```
+
+Aplicadas no Overleaf e no repositório.
