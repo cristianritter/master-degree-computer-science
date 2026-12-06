@@ -36,6 +36,10 @@ lista quando vira uma entrada do histórico.
   páginas do evento; conversar com o orientador.
 - **DOI do dataset (Zenodo ou Mendeley Data):** comentário do orientador na introdução. Depende
   da publicação do pacote de replicação; em submissão anônima, usar um link anonimizado.
+- **"Several studies" × "limited number of studies":** o parágrafo de abertura dos trabalhos
+  relacionados diz que poucos estudos tratam da relação; a introdução ("Several studies support
+  it") e a abertura da subseção dos estudos mais próximos ("Several studies relate…") dizem o
+  contrário. Harmonizar; na subseção, ao reescrever os parágrafos dos estudos.
 
 ---
 
@@ -511,3 +515,48 @@ próximos (Tahir, Tufano, Cai) ficam no fim, logo antes do parágrafo de síntes
 pediu ("Based on an analysis of related work…"). No Overleaf a ordem já era esta; no
 repositório as subseções foram movidas sem mudar o texto. A ordem só fica completa com o
 parágrafo de abertura e o parágrafo final da seção, que são os próximos passos.
+
+---
+
+## 9. Trabalhos relacionados: parágrafo de abertura
+
+**Arquivo:** `sections/related.tex`, logo após o título da seção.
+
+**Pedido do orientador (resumo):** a seção começava direto numa subseção. Ele escreveu um
+parágrafo de abertura que situa o tema, afirma que poucos estudos relacionam a qualidade do
+código de produção à do código de teste e anuncia o que vem a seguir, e comentou no "..." do
+texto: "Listar os tópicos das subseções".
+
+**Texto do orientador** (em vermelho no Overleaf, removido do texto):
+
+```latex
+\textcolor{red}{The quality of software source code, in its various dimensions, has been a constant concern within the software engineering research community, attracting significant scholarly attention. However, the investigation into potential relationships between the quality of production source code and the quality of test code is the subject of a limited number of studies. In the following, recent work on ... is presented. }
+```
+
+**Nossa proposta:** manter a função e a estrutura do parágrafo dele (tema, lacuna, roteiro),
+com quatro ajustes de redação.
+
+**Motivos dos ajustes:**
+
+- "recent work" não é exato: parte dos trabalhos discutidos é de 2016 ou anterior;
+- "attracting significant scholarly attention" é uma afirmação genérica sem citação, do tipo que
+  revisores marcam como enchimento; a ideia foi mantida de forma mais curta;
+- "production source code" virou "production code", conforme os comentários do orientador sobre
+  terminologia;
+- o "..." foi completado com as três subseções, na ordem nova, como o comentário pediu.
+
+**Texto novo:**
+
+```latex
+The quality of source code, in its various dimensions, has long been a concern of software
+engineering research. The relationship between the quality of production code and the
+quality of the test code that exercises it, however, has been the subject of a limited
+number of studies. In the following, we discuss work on three topics: data sets of
+developer judgments of code smells, test smell detection and the binding between tests and
+production code, and the studies that relate test smells to production code.
+```
+
+**Mudanças:** no Overleaf, o parágrafo em vermelho foi substituído pelo texto novo e o comentário
+sobre o "..." deixou de aparecer na margem; no repositório, o parágrafo foi inserido no mesmo
+lugar. O "limited number of studies" foi mantido; a introdução e a subseção dos estudos mais
+próximos ainda dizem "Several studies", o que foi anotado nas pendências.
