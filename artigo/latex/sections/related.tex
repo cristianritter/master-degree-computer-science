@@ -6,6 +6,38 @@
 % complexidade, sem controle do tamanho do teste. O rotulo percebido e apresentado como um
 % rotulo diferente, nunca contra a deteccao: o nosso lado dos testes tambem e detectado.
 
+\section{Background}
+\label{sec:background}
+
+\paragraph{Code smells}
+Fowler~\cite{fowler1999refactoring} presents a large set of code smells, together with
+refactorings that remove them, focused mainly on production
+code~\cite{vandeursen2001refactoring}. MLCQ~\cite{madeyski2020mlcq} grades four code smells,
+two at the class level and two at the method level. A Blob is a large class with different
+responsibilities that monopolizes most of the system's processing~\cite{tufano2016nature}.
+A Data Class stores data without providing complex functionality, while other classes
+strongly rely on it; a Feature Envy method uses much more data from other classes than from
+its own class; and a Long Method centralizes the functionality of a class, with too much
+code and high complexity~\cite{fontana2016comparing}.
+
+\paragraph{Test smells}
+Van Deursen et al.~\cite{vandeursen2001refactoring} found that refactoring test code
+differs from refactoring production code in two ways: it involves a distinct set of smells,
+and it requires refactorings specific to tests. They introduced the concept with a first
+catalog of test smells. tsDetect~\cite{peruma2020tsdetect}, whose detection rules
+JNose~\cite{virginio2020jnose} reuses and extends, detects 19 test smells of the catalog of
+unit test smells, defined as deviations from good unit testing practices. The test smells we
+refer to by name are Assertion Roulette, several assertions without explanation in a test
+method, so that a failing one cannot be identified; Eager Test, a test method that checks
+several methods of the object under test; Lazy Test, several test methods that check the
+same method using the same fixture; General Fixture, a setup fixture so general that
+different tests access only part of it~\cite{vandeursen2001refactoring}; Unknown Test, a
+test method with neither an assertion nor an expected exception; and Default Test, a test
+class named \texttt{ExampleUnitTest} or
+\texttt{ExampleInstrumentedTest}~\cite{peruma2020tsdetect}. Van Deursen et al. also raised
+the relation that this study examines: the presence of test smells may indicate that the
+production code has smells of its own~\cite{vandeursen2001refactoring}.
+
 \section{Related Work}
 \label{sec:related}
 
@@ -13,8 +45,8 @@ The quality of source code, in its various dimensions, has long been a concern o
 engineering research. The relationship between the quality of production code and the
 quality of the test code that exercises it, however, has been the subject of a limited
 number of studies. In the following, we discuss work on three topics: data sets of
-developer judgments of code smells, test smell detection and the binding between tests and
-production code, and the studies that relate test smells to production code.
+developer judgments of code smells, the binding between tests and production code, and
+the studies that relate test smells to production code.
 
 \paragraph{Developer judgments of code smells}
 Data sets of developer judgments, such as MLCQ~\cite{madeyski2020mlcq}, are used mainly as
@@ -25,10 +57,8 @@ judgments to the test smells of the tests that exercise the judged code. Our stu
 MLCQ judgments not as ground truth for detection, but as the production side of that
 relation.
 
-\paragraph{Test smell detection and test-to-code binding}
-The concept of test smells was introduced by van Deursen
-et al.~\cite{vandeursen2001refactoring}; we detect them with JNose~\cite{virginio2020jnose}, built on
-tsDetect~\cite{peruma2020tsdetect}. Linking a test to the unit it tests is a problem of
+\paragraph{Test-to-code binding}
+Linking a test to the unit it tests is a problem of
 its own. Van Rompaey and Demeyer~\cite{vanrompaey2009traceability} compare strategies
 based on naming conventions, static call graphs, calls before assertions, lexical
 analysis, and version history, and find that naming conventions yield highly accurate

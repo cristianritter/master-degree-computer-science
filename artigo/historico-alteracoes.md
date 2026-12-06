@@ -10,9 +10,12 @@ cada proposta está em `resposta-comentarios-orientador.md`.
 Pontos que apareceram ao aplicar as mudanças e ainda não foram resolvidos. Cada um sai desta
 lista quando vira uma entrada do histórico.
 
-- **Seção de Background:** nota do orientador nos trabalhos relacionados (meia página com
-  conceitos, catálogos e smells mais frequentes). Exige fontes novas e depende do limite de
-  páginas do evento; conversar com o orientador.
+- **Introdução, origem da hipótese:** com van Deursen et al. no Background ("the presence of test
+  code smells may indicate that your production code has some bad smells"), a frase "A natural
+  expectation is that problematic production code is tested by problematic tests" pode citá-lo
+  junto com os estudos empíricos.
+- **Background, smells mais frequentes:** a nota do orientador pede os smells mais frequentes nos
+  catálogos; ficou de fora por falta de fonte lida sobre frequência. Incluir se ele indicar uma.
 - **DOI do dataset (Zenodo ou Mendeley Data):** comentário do orientador na introdução. Depende
   da publicação do pacote de replicação; em submissão anônima, usar um link anonimizado.
 
@@ -1031,3 +1034,106 @@ or is deployed into production.
 **Mudanças:** frase inserida no Overleaf e no repositório, e a referência acrescentada ao
 `refs.bib`. O trecho comentado ("Production code and test code") não foi alterado, então o
 comentário continua na margem, já atendido. A pendência da definição sai da lista.
+
+---
+
+## 18. Seção de Background
+
+**Arquivos:** `sections/related.tex` (nova seção antes de Related Work), `refs.bib`,
+`tools/folha_de_fatos.py`.
+
+**Pedido do orientador** (nota em vermelho antes dos trabalhos relacionados, removida do texto):
+
+```latex
+\textcolor{red}{IMPORTANTE: Senti falta de uma seção de Backgound de meia página, apresentando os principais conceitos da literatura sobre code-smells e test smells, quais as diferenças e similaridades quais os principais catálogos de smells e quais os mais frequentes nesses catálogos}
+```
+
+**Nossa proposta:** uma seção curta, que sobretudo preenche uma lacuna: o artigo nomeava os
+quatro code smells do MLCQ e vários test smells sem nunca defini-los. Só uma frase saiu de
+outro lugar (a origem do conceito de test smell, que estava nos trabalhos relacionados). O resto
+continua onde estava: a definição de production/test code na introdução, a severidade do MLCQ, a
+agregação e o JNose na metodologia, as estratégias de binding nos trabalhos relacionados.
+
+**Fontes lidas:**
+
+- van Deursen et al. (2001), relatório técnico SEN-R0119 do CWI: definições de Assertion
+  Roulette, Eager Test, Lazy Test e General Fixture; "refactoring test code is different from
+  refactoring production code in two ways: (1) there is a distinct set of bad smells involved,
+  and (2) improving test code involves additional test-specific refactorings"; "Fowler presents a
+  large set of bad smells and refactorings", "his book focuses more on production code"; e "the
+  presence of test code smells may indicate that your production code has some bad smells";
+- Arcelli Fontana et al. (EMSE 2016, preprint dos autores): definições de Data Class, Feature
+  Envy e Long Method;
+- Tufano et al. (2016): "Blob Class: a large class with different responsibilities that
+  monopolizes most of the system's processing";
+- Peruma et al. (tsDetect, 2020): "19 common test smells, i.e., deviations from good unit
+  testing programming practices", "part of the catalog of unit test smells", e as regras de
+  Unknown Test e Default Test;
+- Fowler: o livro não foi lido. No site do autor (bliki "CodeSmell") ele escreve que o termo
+  "was first coined by Kent Beck while helping me with my Refactoring book". A frase do artigo
+  afirma só isso e o que van Deursen et al. dizem do livro.
+
+**Como atende à nota:**
+
+| Pedido | Onde |
+|---|---|
+| principais conceitos | definição dos quatro code smells do MLCQ e dos seis test smells citados por nome |
+| diferenças e similaridades | "distinct set of smells" e refatorações próprias (diferença); a hipótese de que test smells indicam smells na produção (relação) |
+| principais catálogos | Fowler (code smells); van Deursen et al. e o catálogo do tsDetect (test smells) |
+| mais frequentes | não incluído: não há fonte lida sobre frequência; anotado nas pendências |
+
+**Motivos de outras escolhas:**
+
+- um parágrafo de síntese sobre a "natureza comum" dos dois tipos de smell foi descartado por
+  não ter fonte e por repetir a primeira frase da introdução; ficou só a hipótese de van Deursen;
+- a Default Test definida ajuda a entender por que ela não ocorre em nenhum arquivo analisado: a
+  regra depende de dois nomes de classe específicos;
+- "19 test smells" é número do tsDetect, não dos nossos dados; o trecho foi liberado na lista
+  `PERMITIDOS` do conferidor, com o motivo.
+
+**Mudanças auxiliares nos trabalhos relacionados:** a frase "The concept of test smells was
+introduced by van Deursen et al.; we detect them with JNose, built on tsDetect" saiu (o conteúdo
+foi para o Background); a subseção passou a se chamar *Test-to-code binding*; o parágrafo de
+abertura lista os tópicos atualizados ("the binding between tests and production code" no lugar
+de "test smell detection and the binding…").
+
+**Texto novo:**
+
+```latex
+\section{Background}
+\label{sec:background}
+
+\paragraph{Code smells}
+Fowler~\cite{fowler1999refactoring} presents a large set of code smells, together with
+refactorings that remove them, focused mainly on production
+code~\cite{vandeursen2001refactoring}. MLCQ~\cite{madeyski2020mlcq} grades four code smells,
+two at the class level and two at the method level. A Blob is a large class with different
+responsibilities that monopolizes most of the system's processing~\cite{tufano2016nature}.
+A Data Class stores data without providing complex functionality, while other classes
+strongly rely on it; a Feature Envy method uses much more data from other classes than from
+its own class; and a Long Method centralizes the functionality of a class, with too much
+code and high complexity~\cite{fontana2016comparing}.
+
+\paragraph{Test smells}
+Van Deursen et al.~\cite{vandeursen2001refactoring} found that refactoring test code
+differs from refactoring production code in two ways: it involves a distinct set of smells,
+and it requires refactorings specific to tests. They introduced the concept with a first
+catalog of test smells. tsDetect~\cite{peruma2020tsdetect}, whose detection rules
+JNose~\cite{virginio2020jnose} reuses and extends, detects 19 test smells of the catalog of
+unit test smells, defined as deviations from good unit testing practices. The test smells we
+refer to by name are Assertion Roulette, several assertions without explanation in a test
+method, so that a failing one cannot be identified; Eager Test, a test method that checks
+several methods of the object under test; Lazy Test, several test methods that check the
+same method using the same fixture; General Fixture, a setup fixture so general that
+different tests access only part of it~\cite{vandeursen2001refactoring}; Unknown Test, a
+test method with neither an assertion nor an expected exception; and Default Test, a test
+class named \texttt{ExampleUnitTest} or
+\texttt{ExampleInstrumentedTest}~\cite{peruma2020tsdetect}. Van Deursen et al. also raised
+the relation that this study examines: the presence of test smells may indicate that the
+production code has smells of its own~\cite{vandeursen2001refactoring}.
+```
+
+**Mudanças:** no Overleaf, a nota foi substituída pela seção; no repositório, a seção foi
+inserida antes de Related Work. Duas referências novas no `refs.bib` (Fowler 1999; Arcelli Fontana
+et al. 2016). A pendência do Background sai da lista; entram duas novas (citar van Deursen na
+introdução; smells mais frequentes).

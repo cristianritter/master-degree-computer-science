@@ -616,6 +616,7 @@ PERMITIDOS = [
     (r"80\%", "poder convencional"),
     ("0.05", "alfa convencional"),
     ("19 long-lived", "repositorios de Cai (2026), dado do trabalho citado"),
+    ("19 test smells", "smells detectados pelo tsDetect (2020), dado do trabalho citado"),
     ("2em", "espacamento de layout"),
     (r"0.9\linewidth", "largura de layout"),
 ]
