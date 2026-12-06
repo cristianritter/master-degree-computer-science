@@ -5,6 +5,38 @@ traz o comentário (copiado literalmente, porque o comentário original deixa de
 margem quando o trecho marcado sai do texto), o texto anterior e o texto novo. A discussão de
 cada proposta está em `resposta-comentarios-orientador.md`.
 
+## Pendências
+
+Pontos que apareceram ao aplicar as mudanças e ainda não foram resolvidos. Cada um sai desta
+lista quando vira uma entrada do histórico.
+
+- **Trabalhos relacionados, último parágrafo de *Test smells and production code*:** a frase
+  "In these studies, the reported associations involve detected smells tied to size and
+  complexity" generaliza além das fontes (Cai trabalha com smells como Long Statement e Magic
+  Number, que não são de tamanho nem de complexidade). Revisar ao reescrever o parágrafo final
+  da seção.
+- **Trabalhos relacionados, parágrafo do Tahir:** o texto diz que Tahir et al. interpretam a
+  associação pelo tamanho e complexidade *da classe*; pela fonte, eles propõem o tamanho *do
+  teste* como mecanismo (classes complexas recebem testes maiores, com mais chance de smells),
+  sem controlá-lo. Corrigir ao reescrever o parágrafo.
+- **Trabalhos relacionados, parágrafo do Tahir:** a referência "(Section~\ref{sec:res-rq1})"
+  para o número de tipos de test smells ficou desatualizada: esse desfecho (*distinct*) agora é
+  apresentado na RQ2.
+- **Introdução, 1º parágrafo:** as edições do orientador ("production code" no lugar de
+  "classes", "recent studies", "have supported expectation") estão só no Overleaf; o repositório
+  tem a versão anterior. Na edição falta "this" em "have supported [this] expectation". Resolver
+  junto com a terminologia.
+- **Terminologia "classes" × "production code":** comentários do orientador na introdução e nos
+  trabalhos relacionados. Decidir um critério para o artigo todo (a unidade do estudo é a classe).
+- **Definição de *production code* e *test code*:** pedida pelo orientador logo após a primeira
+  frase da introdução, com uma ou duas referências. Nenhuma das fontes já citadas define os
+  termos; é preciso encontrar e ler uma fonte.
+- **Seção de Background:** nota do orientador nos trabalhos relacionados (meia página com
+  conceitos, catálogos e smells mais frequentes). Exige fontes novas e depende do limite de
+  páginas do evento; conversar com o orientador.
+- **DOI do dataset (Zenodo ou Mendeley Data):** comentário do orientador na introdução. Depende
+  da publicação do pacote de replicação; em submissão anônima, usar um link anonimizado.
+
 ---
 
 ## 1. Introdução: parágrafo de resultados
@@ -458,3 +490,24 @@ information a team can use to decide where to look first, and, to our knowledge,
 has related such judgments to the tests of the judged code. The resulting data set has
 \FarquivosDet{} production files from \FreposDet{} repositories.
 ```
+
+---
+
+## 8. Trabalhos relacionados: ordem das subseções
+
+**Arquivo:** `sections/related.tex`.
+**Origem:** edição direta do orientador no Overleaf, em 2026-11-29, sem nota nem comentário.
+
+**O que mudou:** as duas subseções de contexto passaram para antes dos estudos mais próximos.
+
+| Antes | Depois |
+|---|---|
+| 1. Test smells and production code | 1. Developer judgments of code smells |
+| 2. Developer judgments of code smells | 2. Test smell detection and test-to-code binding |
+| 3. Test smell detection and test-to-code binding | 3. Test smells and production code |
+
+**Por que foi adotada:** a seção passa a ir do geral para o específico, e os estudos mais
+próximos (Tahir, Tufano, Cai) ficam no fim, logo antes do parágrafo de síntese que o orientador
+pediu ("Based on an analysis of related work…"). No Overleaf a ordem já era esta; no
+repositório as subseções foram movidas sem mudar o texto. A ordem só fica completa com o
+parágrafo de abertura e o parágrafo final da seção, que são os próximos passos.
