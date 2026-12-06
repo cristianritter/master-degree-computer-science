@@ -10,12 +10,11 @@ cada proposta está em `resposta-comentarios-orientador.md`.
 Pontos que apareceram ao aplicar as mudanças e ainda não foram resolvidos. Cada um sai desta
 lista quando vira uma entrada do histórico.
 
-- **Introdução, 1º parágrafo:** as edições do orientador ("production code" no lugar de
-  "classes", "recent studies", "have supported expectation") estão só no Overleaf; o repositório
-  tem a versão anterior. Na edição falta "this" em "have supported [this] expectation". Resolver
-  junto com a terminologia.
-- **Terminologia "classes" × "production code":** comentários do orientador na introdução e nos
-  trabalhos relacionados. Decidir um critério para o artigo todo (a unidade do estudo é a classe).
+- **Terminologia "classes" × "production code": aplicar o critério no resto do artigo.** O
+  critério foi decidido na entrada 15; falta revisar resumo, metodologia, resultados, discussão e
+  conclusão com ele, e incluir nas ameaças à validade uma frase dizendo que o estudo mede por
+  classe porque os projetos são Java, mas que os conceitos de code smell e test smell não
+  dependem do paradigma.
 - **Definição de *production code* e *test code*:** pedida pelo orientador logo após a primeira
   frase da introdução, com uma ou duas referências. Nenhuma das fontes já citadas define os
   termos; é preciso encontrar e ler uma fonte.
@@ -24,9 +23,6 @@ lista quando vira uma entrada do histórico.
   páginas do evento; conversar com o orientador.
 - **DOI do dataset (Zenodo ou Mendeley Data):** comentário do orientador na introdução. Depende
   da publicação do pacote de replicação; em submissão anônima, usar um link anonimizado.
-- **"Several studies" na introdução:** a introdução ainda diz "Several studies support it",
-  enquanto os trabalhos relacionados dizem que poucos estudos tratam da relação. Harmonizar junto
-  com o 1º parágrafo da introdução.
 
 ---
 
@@ -879,3 +875,73 @@ relation.
 
 **Mudanças:** parágrafo substituído no Overleaf e no repositório; o comentário do orientador em
 "classes" deixou de aparecer na margem.
+
+---
+
+## 15. Introdução: 1º parágrafo e critério de terminologia
+
+**Arquivo:** `sections/introduction.tex`, 1º parágrafo.
+
+**Pedido do orientador (resumo):** evitar "classes", para o trabalho não parecer restrito à
+orientação a objetos. Ele editou o parágrafo direto no Overleaf ("usually", "production code",
+"recent studies have supported expectation"), e as edições não estavam no repositório.
+Comentário:
+
+- em "%classes%": "Acho melhor evitar focar somente em "classes", pois isso parece limitar o alcance e o impacto da proposta do trabalho a somente o paradigma orientado a objetos. Claro que os code-smells sempre tendem para a POO, mas os seus princípios basilares são mais amplos. Algum revisor pode reduzir a avaliação do artigo por achar que somente foca exclusivamente em POO"
+
+O outro comentário do parágrafo, em "Production code and test code" (definir os dois termos com
+referências), continua aberto: está nas pendências, porque precisa de fonte.
+
+**Texto anterior** (Overleaf, com as edições do orientador):
+
+```latex
+Production code and test code usually evolve together, and both accumulate smells: symptoms of
+design and implementation choices that make code harder to understand and
+maintain~\cite{vandeursen2001refactoring}. A natural expectation is that problematic \textcolor{red}{production code} %classes%
+is tested by problematic tests. \textcolor{red}{recent} studies
+\textcolor{red}{have supported expectation}, reporting associations between test smells and the complexity of the
+production \textcolor{red}{code}~\cite{tahir2016classfeatures} or the code smells detected in
+it~\cite{tufano2016nature,cai2026paired}. If the expectation holds, quality tools could
+link findings on both sides and guide their joint refactoring~\cite{cai2026paired}.
+```
+
+**Nossa proposta:** aceitar "usually" e "production code"; trocar "recent studies have
+supported expectation" por "A few studies support this expectation".
+
+**Motivos:**
+
+- "production code" é o termo certo na motivação, que é um argumento geral;
+- "usually" deixa a primeira afirmação mais cautelosa;
+- "recent" não é exato (Tahir e Tufano são de 2016), faltava "this" e "recent" estava com
+  minúscula no início da frase;
+- "A few" harmoniza com os trabalhos relacionados, que agora dizem "limited number of studies"
+  e "Few studies";
+- o início "Production code and test code" ficou intocado, para o comentário sobre a definição
+  continuar na margem; a marcação "%classes%" saiu, e com ela o comentário ancorado nela.
+
+**Critério de terminologia para o artigo todo:**
+
+- **"production code"** onde o argumento é geral: motivação, síntese dos trabalhos
+  relacionados, implicações e conclusão;
+- **"class"** onde é fato da medição: na nossa unidade de análise (os julgamentos do MLCQ são
+  agregados por classe e o binding liga testes a classes) e na descrição de estudos cuja unidade
+  é a classe (Tahir, Tufano, Cai);
+- uma frase nas ameaças à validade: o estudo mede por classe porque os projetos são Java, mas
+  os conceitos de code smell e test smell não dependem do paradigma.
+
+**Texto novo:**
+
+```latex
+Production code and test code usually evolve together, and both accumulate smells: symptoms
+of design and implementation choices that make code harder to understand and
+maintain~\cite{vandeursen2001refactoring}. A natural expectation is that problematic
+production code is tested by problematic tests. A few studies support this expectation,
+reporting associations between test smells and the complexity of the production
+code~\cite{tahir2016classfeatures} or the code smells detected in
+it~\cite{tufano2016nature,cai2026paired}. If the expectation holds, quality tools could
+link findings on both sides and guide their joint refactoring~\cite{cai2026paired}.
+```
+
+**Mudanças:** parágrafo substituído no Overleaf e no repositório, que voltam a ter o mesmo texto
+neste trecho. Saíram das pendências o 1º parágrafo da introdução e o "Several studies"; a de
+terminologia passou a ser a aplicação do critério no resto do artigo.
