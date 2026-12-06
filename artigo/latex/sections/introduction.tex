@@ -39,26 +39,19 @@ larger ones.
 From these problems emerges the primary research question of this work: what are the
 relationships between the code smells of a production class and the test smells of the
 tests dedicated to it? To answer it, we conducted an empirical study in four steps: (i) we
-took the code smells, with their severity, from MLCQ~\cite{madeyski2020mlcq}, in which
-\FrevisoresMlcq{} professional developers graded four code smells in open-source Java
-projects, from none to critical, at a recorded commit; (ii) we collected the test smells
+took the severity of four code smells, graded by professional developers, from
+MLCQ~\cite{madeyski2020mlcq}; (ii) we collected the test smells
 of the MLCQ repositories at the commit the reviewers saw, with
 JNose~\cite{virginio2020jnose}; (iii) we linked each graded class only to the tests
 dedicated to it, auditing whether the class is the target of the test; and (iv) we related
 severity to test smell density (RQ1) and examined how the normalization of the outcome
 (RQ2) and the binding (RQ3) affect the answer. Unlike a binary label, a graded severity is
-information a team can use to decide where to look first, and, to our knowledge, no study
-has related such judgments to the tests of the judged code. The resulting data set has
+information a team can use to decide where to look first. The resulting data set has
 \FarquivosDet{} production files from \FreposDet{} repositories.
 
-A count of test smells, without dividing by the size of the tests, grows with code smell
-severity, in the direction reported by earlier studies. Part of this association, however,
-reflects test size: it weakens when test size is controlled, and disappears when the count
-is divided by it. Measured as density, test smells are not associated with severity; the
-data rule out a moderate or large association, though not a small one, and no individual
-test smell is associated either. Finally, linking each class to every test that references
-it yields a precise null result, but about tests that, for the most part, do not test the
-class.
+Counted without dividing by test size, test smells grow with code smell severity, in the
+direction reported by earlier studies; measured as density, they are not associated with
+severity, neither in aggregate nor for any individual test smell.
 
 This paper makes four main contributions:
 \begin{itemize}

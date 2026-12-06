@@ -1326,3 +1326,72 @@ several methods judged for Long Method);
 ```
 
 Aplicadas no Overleaf e no repositório.
+
+---
+
+## 22. Introdução: menos repetição nos parágrafos de método e de resultados
+
+**Arquivo:** `sections/introduction.tex` (3º e 4º parágrafos). Aplicado também na cópia da
+disciplina de escrita científica.
+
+**Pedido:** não há comentário do orientador; veio da releitura do artigo. A introdução tinha os
+elementos certos, mas dizia algumas coisas duas vezes.
+
+**Nossa proposta e motivos:**
+
+1. **Resultados ditos duas vezes.** O 4º parágrafo resumia os resultados e, logo depois, as
+   contribuições 2 e 3 repetiam os mesmos achados (tamanho do teste, binding, relação no máximo
+   pequena). O parágrafo passou a dizer só o resultado (a contagem bruta cresce com a severidade,
+   a densidade não); as contribuições, editadas pelo orientador na entrada 20, ficaram como
+   estavam e dizem por quê e quanto.
+2. **Detalhe do MLCQ no passo (i).** Número de revisores, escala e commit registrado estão na
+   metodologia (seção do MLCQ) e, em parte, no resumo. O orientador pediu os passos explicados
+   "brevemente" (entrada 7).
+3. **Novidade dita três vezes.** Saiu a frase do 3º parágrafo ("to our knowledge, no study has
+   related such judgments…"), que era proposta nossa (entrada 7); ficam a contribuição 1, com a
+   redação do orientador, e a subseção *Developer judgments*.
+
+**O que saiu e onde continua:** revisores, escala e commit na metodologia; "rule out a moderate or
+large association, though not a small one" na contribuição 3, no resumo e na resposta da RQ1; o
+"precise null result" do binding na contribuição 2, no resumo e na resposta da RQ3.
+
+**Mudanças (texto antigo → novo):**
+
+```latex
+took the code smells, with their severity, from MLCQ~\cite{madeyski2020mlcq}, in which
+\FrevisoresMlcq{} professional developers graded four code smells in open-source Java
+projects, from none to critical, at a recorded commit; (ii) we collected the test smells
+```
+
+```latex
+took the severity of four code smells, graded by professional developers, from
+MLCQ~\cite{madeyski2020mlcq}; (ii) we collected the test smells
+```
+
+```latex
+information a team can use to decide where to look first, and, to our knowledge, no study
+has related such judgments to the tests of the judged code. The resulting data set has
+```
+
+```latex
+information a team can use to decide where to look first. The resulting data set has
+```
+
+```latex
+A count of test smells, without dividing by the size of the tests, grows with code smell
+severity, in the direction reported by earlier studies. Part of this association, however,
+reflects test size: it weakens when test size is controlled, and disappears when the count
+is divided by it. Measured as density, test smells are not associated with severity; the
+data rule out a moderate or large association, though not a small one, and no individual
+test smell is associated either. Finally, linking each class to every test that references
+it yields a precise null result, but about tests that, for the most part, do not test the
+class.
+```
+
+```latex
+Counted without dividing by test size, test smells grow with code smell severity, in the
+direction reported by earlier studies; measured as density, they are not associated with
+severity, neither in aggregate nor for any individual test smell.
+```
+
+Aplicadas no Overleaf principal, na cópia da disciplina e no repositório.
