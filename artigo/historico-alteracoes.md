@@ -697,3 +697,74 @@ binding changes the relation (Section~\ref{sec:res-rq3}).
 
 **Mudanças:** parágrafo substituído no Overleaf e no repositório; os comentários do orientador
 neste parágrafo deixaram de aparecer na margem. Nova pendência sobre o parágrafo de síntese.
+
+---
+
+## 12. Trabalhos relacionados: parágrafo do Cai
+
+**Arquivo:** `sections/related.tex`, subseção *Test smells and production code*.
+
+**Pedido do orientador (resumo):** apresentar primeiro o que o estudo fez e deixar a diferença
+na frase final; usar os termos do nosso trabalho, e não "implementation smells"; deixar claro
+qual é a principal diferença, perguntando se ela é só quais smells foram analisados. Ele também
+editou o texto em vermelho ("the question of test smells and production code" e "authors").
+Comentários no parágrafo:
+
+- em "as we do": "Uma sugestão importante de estilo: Para o leitor, é melhor sempre primeiro apresentar o que o estudo fez e na frase final do parágrafo deixar explícita a diferença para este trabalho. Ficar colocando pequenas comparações ao longo do texto pode passar despercebido para o leitor ou minimizar as diferenças daquele estudo para o teu trabalho"
+- em "implementation smells": "Tomar cuidado com a nomenclatura. Aqui está chamando de "implementation smells". Mesmo que essa seja a forma que aqueles autores nomeiam, seno teu trabalho você for chamar de "production code smells", deve sempre utilizar esses mesmos termos"
+- em "Our production side covers different smells": "Deixar sempre mais claro que esta é a principais diferença. Para este trabalho específico, a maior diferença é somente quais smells foram analisados?"
+
+**Texto anterior** (com as edições do orientador):
+
+```latex
+Cai~\cite{cai2026paired} is the most recent study of the question of \textcolor{red}{test smells and production code}. Mining the history of
+long-lived Java repositories, in classes linked by naming convention and audited as we do,
+\textcolor{red}{authors} relates test smells to implementation smells detected by DesigniteJava, such as Long
+Statement and Magic Number. The most prevalent rules have modest lift, which \textcolor{red}{authors}
+attributes to the ubiquity of these smells rather than to a strong dependence; the
+strongest rules hold only in a few repositories. Our production side covers different
+smells, judged rather than detected: Blob, Data Class, Feature Envy, and Long Method, as
+graded by the MLCQ reviewers and aggregated per production class.
+```
+
+**Nossa proposta:** o que o estudo fez (repositórios, binding, regras de associação,
+DesigniteJava), o que encontrou e, na última frase, a diferença principal. Resposta à pergunta:
+não é só quais smells; a diferença está no que é relacionado, em três dimensões: quais smells
+(de classe, não de método), como são medidos (severidade julgada por revisores, não presença
+detectada por ferramenta) e o desfecho (densidade de test smells, não presença de tipos).
+
+**Motivos:**
+
+- conferido na fonte: o DesigniteJava detecta os dois lados; os code smells são "fine-grained",
+  "primarily at the method level", agregados por classe; o binding é por naming convention, com
+  validação manual de uma amostra de links; as regras relacionam a presença de tipos de smells;
+- o "as we do" saiu do meio do texto; a semelhança do binding foi para a última frase, onde
+  explica por que a diferença principal está no que é relacionado;
+- "implementation smells" virou "code smells", qualificados como "fine-grained, mostly at the
+  method level";
+- o artigo tem um único autor (Ziwen Cai): "authors" virou "the author"; a ideia de "test smells
+  and production code" entrou como "relating test smells to production code";
+- o número de repositórios (19) foi incluído, por dar a escala do estudo. É dado do trabalho
+  citado, não do nosso; por isso o trecho "19 long-lived" foi liberado na lista `PERMITIDOS` do
+  conferidor (`tools/folha_de_fatos.py`), com o motivo.
+
+**Texto novo:**
+
+```latex
+Cai~\cite{cai2026paired} is the most recent study relating test smells to production code.
+Mining the history of 19 long-lived Java repositories, the author links test classes to
+production classes by naming convention, validates a sample of the links manually, and
+mines association rules between the test smells of a test class and the code smells of the
+linked production class, both detected by DesigniteJava. The code smells are fine-grained,
+mostly at the method level, such as Long Statement and Magic Number, and are aggregated per
+class. The most prevalent rules have modest lift, which the author attributes to the
+ubiquity of these smells rather than to a strong dependence, and the strongest rules hold
+only in a few repositories. The binding is close to ours, so the main difference lies in
+what is related: Cai relates the presence of detected smell types, whereas we relate the
+severity of class-level code smells (Blob, Data Class, Feature Envy, and Long Method), as
+graded by the MLCQ reviewers, to the density of test smells in the dedicated tests.
+```
+
+**Mudanças:** parágrafo substituído no Overleaf e no repositório; os comentários do orientador
+neste parágrafo deixaram de aparecer na margem. A pendência sobre o parágrafo de síntese continua:
+lá a diferença "julgados × detectados" deve ser tratada para os três estudos juntos.

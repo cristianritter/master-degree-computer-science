@@ -62,14 +62,18 @@ test only uses, without testing them. This is the main difference to our study, 
 only the tests dedicated to a class (Section~\ref{sec:binding}) and examines how the
 binding changes the relation (Section~\ref{sec:res-rq3}).
 
-Cai~\cite{cai2026paired} is the most recent study of the question. Mining the history of
-long-lived Java repositories, in classes linked by naming convention and audited as we do,
-Cai relates test smells to implementation smells detected by DesigniteJava, such as Long
-Statement and Magic Number. The most prevalent rules have modest lift, which Cai
-attributes to the ubiquity of these smells rather than to a strong dependence; the
-strongest rules hold only in a few repositories. Our production side covers different
-smells, judged rather than detected: Blob, Data Class, Feature Envy, and Long Method, as
-graded by the MLCQ reviewers and aggregated per production class.
+Cai~\cite{cai2026paired} is the most recent study relating test smells to production code.
+Mining the history of 19 long-lived Java repositories, the author links test classes to
+production classes by naming convention, validates a sample of the links manually, and
+mines association rules between the test smells of a test class and the code smells of the
+linked production class, both detected by DesigniteJava. The code smells are fine-grained,
+mostly at the method level, such as Long Statement and Magic Number, and are aggregated per
+class. The most prevalent rules have modest lift, which the author attributes to the
+ubiquity of these smells rather than to a strong dependence, and the strongest rules hold
+only in a few repositories. The binding is close to ours, so the main difference lies in
+what is related: Cai relates the presence of detected smell types, whereas we relate the
+severity of class-level code smells (Blob, Data Class, Feature Envy, and Long Method), as
+graded by the MLCQ reviewers, to the density of test smells in the dedicated tests.
 
 In these studies, the reported associations involve detected smells tied to size and
 complexity, and none of them controls for the size of the tests. Such a control has
