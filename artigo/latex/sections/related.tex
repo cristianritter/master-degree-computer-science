@@ -50,12 +50,17 @@ and in the outcome: we divide test smells by the size of the tests, and report t
 of test smell types with the effect of test size removed (Section~\ref{sec:res-rq2}).
 
 Tufano et al.~\cite{tufano2016nature} mine association rules between the test smells of a
-test class and the code smells, detected by DECOR, of every production class with which
-the test has a structural dependency. They find that Eager Test and Assertion Roulette
-co-occur with smells of large and complex classes, such as Blob and Spaghetti Code, and
-explain it by the effort of testing such classes. Their binding includes classes that a
-test uses without testing them; ours keeps only the tests dedicated to a class
-(Section~\ref{sec:binding}).
+test class and the code smells of the production classes it exercises. The code smells are
+detected by DECOR, a detector that applies rules on internal quality metrics of the class,
+and a production class counts as exercised when the test class has any structural
+dependency on it, such as a method invocation. The authors find that Eager Test and
+Assertion Roulette co-occur with smells of large and complex classes, such as Blob and
+Spaghetti Code, and explain it by the effort of testing such classes: a test of a complex
+class tends to exercise several of its methods and to need more assertions. Because any
+dependency counts, however, the smells of a test are also attributed to classes that the
+test only uses, without testing them. This is the main difference to our study, which keeps
+only the tests dedicated to a class (Section~\ref{sec:binding}) and examines how the
+binding changes the relation (Section~\ref{sec:res-rq3}).
 
 Cai~\cite{cai2026paired} is the most recent study of the question. Mining the history of
 long-lived Java repositories, in classes linked by naming convention and audited as we do,

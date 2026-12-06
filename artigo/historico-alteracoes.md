@@ -33,6 +33,10 @@ lista quando vira uma entrada do histórico.
   relacionados diz que poucos estudos tratam da relação; a introdução ("Several studies support
   it") e a abertura da subseção dos estudos mais próximos ("Several studies relate…") dizem o
   contrário. Harmonizar; na subseção, ao reescrever os parágrafos dos estudos.
+- **Parágrafo de síntese dos trabalhos relacionados:** dizer que nos três estudos (Tahir, Tufano,
+  Cai) o lado da produção é medido por métricas ou por smells detectados por ferramenta, e no
+  nosso por smells julgados por desenvolvedores. A diferença foi tirada do parágrafo do Tufano
+  para não repetir em cada estudo.
 
 ---
 
@@ -625,3 +629,71 @@ of test smell types with the effect of test size removed (Section~\ref{sec:res-r
 **Mudanças:** parágrafo substituído no Overleaf e no repositório; os dois comentários do
 orientador neste parágrafo deixaram de aparecer na margem. Saíram das pendências os dois itens
 sobre o parágrafo do Tahir.
+
+---
+
+## 11. Trabalhos relacionados: parágrafo do Tufano
+
+**Arquivo:** `sections/related.tex`, subseção *Test smells and production code*.
+
+**Pedido do orientador (resumo):** explicar o que é o DECOR e deixar explícita a limitação da
+abordagem do Tufano e que ela é a principal diferença para o nosso trabalho. Comentários no
+parágrafo:
+
+- em "DECOR": "O que é DECOR?"
+- em "class": "code fragments"? (ele mesmo aplicou a troca no texto)
+- na frase final ("ours keeps only the tests dedicated to a class…"): "Deixar mais explícita a limitação da abordagem daquele estudo e que esta é a principal diferença deste trabalho"
+
+**Texto anterior** (com as edições do orientador):
+
+```latex
+Tufano et al.~\cite{tufano2016nature} mine association rules between the test smells of a
+test class and the code smells, detected by DECOR, of production class with which
+the test has a structural dependency. Authors find that Eager Test and Assertion Roulette
+co-occur with smells of large and complex classes, such as Blob and Spaghetti Code, and
+explain it by the effort of testing such classes. Their binding between production code and test code includes code fragments that a
+test uses without testing them; ours keeps only the tests dedicated to a class
+(Section~\ref{sec:binding}).
+```
+
+**Nossa proposta:** o que o estudo fez (regras de associação, DECOR, binding por qualquer
+dependência estrutural), o que encontrou e como os autores explicam e, no fim, a limitação e a
+diferença, com a frase "This is the main difference to our study".
+
+**Motivos:**
+
+- DECOR explicado em meia frase a partir do próprio texto do Tufano ("identifies smells using
+  detection rules rooted in internal quality metrics"), sem referência nova;
+- a limitação ficou explícita: como qualquer dependência estrutural conta ("All production classes
+  having structural dependencies (e.g., method invocations) with a test class are considered as
+  exercised"), os smells de um teste são atribuídos também a classes que ele só usa; a frase
+  seguinte diz que essa é a principal diferença e aponta a RQ3, que testa essa escolha;
+- a explicação dos autores foi detalhada conforme a fonte (testes de classes complexas exercitam
+  vários métodos e precisam de mais asserções);
+- "code fragments" voltou a ser "classes": a unidade do estudo do Tufano é a classe, e "code
+  fragments" sugeriria trechos de código; mesmo critério do parágrafo do Tahir, e a questão geral
+  continua na pendência de terminologia;
+- corrigidos "of production class with which" (sem artigo) e "Authors find" (sem "The");
+- a diferença no lado da produção (smells julgados × detectados) não entrou, para manter o
+  parágrafo focado na diferença principal; como vale para os três estudos, foi anotada nas
+  pendências para o parágrafo de síntese.
+
+**Texto novo:**
+
+```latex
+Tufano et al.~\cite{tufano2016nature} mine association rules between the test smells of a
+test class and the code smells of the production classes it exercises. The code smells are
+detected by DECOR, a detector that applies rules on internal quality metrics of the class,
+and a production class counts as exercised when the test class has any structural
+dependency on it, such as a method invocation. The authors find that Eager Test and
+Assertion Roulette co-occur with smells of large and complex classes, such as Blob and
+Spaghetti Code, and explain it by the effort of testing such classes: a test of a complex
+class tends to exercise several of its methods and to need more assertions. Because any
+dependency counts, however, the smells of a test are also attributed to classes that the
+test only uses, without testing them. This is the main difference to our study, which keeps
+only the tests dedicated to a class (Section~\ref{sec:binding}) and examines how the
+binding changes the relation (Section~\ref{sec:res-rq3}).
+```
+
+**Mudanças:** parágrafo substituído no Overleaf e no repositório; os comentários do orientador
+neste parágrafo deixaram de aparecer na margem. Nova pendência sobre o parágrafo de síntese.
