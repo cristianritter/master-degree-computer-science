@@ -10,7 +10,10 @@
 
 Production code and test code usually evolve together, and both accumulate smells: symptoms
 of design and implementation choices that make code harder to understand and
-maintain~\cite{vandeursen2001refactoring}. A natural expectation is that problematic
+maintain~\cite{vandeursen2001refactoring}. Following Meszaros~\cite{meszaros2007xunit},
+we call test code the code written specifically to test other code, and production code
+the code being tested, whether it ships in a product or is deployed into production. A
+natural expectation is that problematic
 production code is tested by problematic tests. A few studies support this expectation,
 reporting associations between test smells and the complexity of the production
 code~\cite{tahir2016classfeatures} or the code smells detected in

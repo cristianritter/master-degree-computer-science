@@ -10,9 +10,6 @@ cada proposta está em `resposta-comentarios-orientador.md`.
 Pontos que apareceram ao aplicar as mudanças e ainda não foram resolvidos. Cada um sai desta
 lista quando vira uma entrada do histórico.
 
-- **Definição de *production code* e *test code*:** pedida pelo orientador logo após a primeira
-  frase da introdução, com uma ou duas referências. Nenhuma das fontes já citadas define os
-  termos; é preciso encontrar e ler uma fonte.
 - **Seção de Background:** nota do orientador nos trabalhos relacionados (meia página com
   conceitos, catálogos e smells mais frequentes). Exige fontes novas e depende do limite de
   páginas do evento; conversar com o orientador.
@@ -988,3 +985,49 @@ do artigo (cerca de 110), agrupadas assim:
   uma tese geral sobre code smells, que exigiria fonte.
 
 Com isso a pendência de terminologia sai da lista.
+
+---
+
+## 17. Introdução: definição de *production code* e *test code*
+
+**Arquivos:** `sections/introduction.tex` (1º parágrafo) e `refs.bib`.
+
+**Pedido do orientador:** comentário em "Production code and test code":
+
+- "Incluir uma breve conceituação de "produtcion code" e "test code", logo após a primeira frase. Poderia ser algo como: "We define production code as ... and test code as ... " citando uma ou duas referências que apoiem os conceitos"
+
+**Nossa proposta:** uma frase logo após a primeira, com a definição de Meszaros, *xUnit Test
+Patterns: Refactoring Test Code* (Addison-Wesley, 2007).
+
+**Busca da fonte:**
+
+- Zaidman et al. (ICST 2008) e o relatório técnico de Lubsen, Zaidman e Pinzger (2009) não
+  definem os termos; a distinção deles é só operacional ("To separate production classes from
+  test classes we use regular expressions to detect JUnit test case classes");
+- o glossário de Meszaros define os dois, como lido no site do livro mantido pelo autor
+  (xunitpatterns.com, "Copyright 2003-2008 Gerard Meszaros"):
+  - *test code*: "Code written specifically to test other code whether that code is production
+    code or other test code.";
+  - *production code*: o termo foi escolhido para distinguir o código de teste "from the code that
+    we are testing", e designa "the code that we are writing, whether to ship in a product or
+    deploy into production".
+
+**Motivos:**
+
+- uma única referência basta: ela define os dois termos explicitamente;
+- a definição não depende de classes, o que também atende à preocupação do orientador com a
+  orientação a objetos;
+- a citação é do livro, que é o que se cita academicamente; a redação foi conferida no glossário
+  do site do livro, não no exemplar impresso.
+
+**Texto novo** (frase inserida depois da primeira frase da introdução):
+
+```latex
+Following Meszaros~\cite{meszaros2007xunit}, we call test code the code written specifically
+to test other code, and production code the code being tested, whether it ships in a product
+or is deployed into production.
+```
+
+**Mudanças:** frase inserida no Overleaf e no repositório, e a referência acrescentada ao
+`refs.bib`. O trecho comentado ("Production code and test code") não foi alterado, então o
+comentário continua na margem, já atendido. A pendência da definição sai da lista.
