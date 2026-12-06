@@ -16,7 +16,7 @@
 
 \begin{document}
 
-\title{Smelly Classes, Smelly Tests? Code Smell Severity and Test Smell Density in
+\title{Smelly Code, Smelly Tests? Code Smell Severity and Test Smell Density in
 Dedicated Tests}
 
 \author{\IEEEauthorblockN{Anonymous}\IEEEauthorblockA{Anonymous institution}}
@@ -24,9 +24,9 @@ Dedicated Tests}
 \maketitle
 
 \begin{abstract}
-Several studies report that test smells are associated with the complexity or the code
-smells of the production class under test, which suggests that problematic classes are
-tested by problematic tests. These studies characterize the production side with metrics
+A few studies report that test smells are associated with the complexity or the code
+smells of the production code under test, which suggests that problematic production code
+is tested by problematic tests. These studies characterize the production side with metrics
 or with smells detected by a tool. We take it instead from MLCQ, a data set in which
 professional developers graded the severity of four code smells in open-source Java
 projects. We collected the test smells of the MLCQ repositories at the commit the
@@ -74,8 +74,8 @@ The binding between classes and tests also shapes the answer (RQ3). Linking each
 every test that references it narrows the estimate around zero, but the audit shows that
 most of these tests use the class without testing it.
 
-For practitioners, these results mean that the severity of the code smells of a class
-does not indicate the quality of its tests: tests need to be assessed on their own. For
+For practitioners, these results mean that the severity of the code smells of production
+code does not indicate the quality of the tests that exercise it: tests need to be assessed on their own. For
 researchers, they mean that studies relating production code and test code should divide
 test smells by the size of the tests, or control for it, and should verify that the tests
 linked to a class are the ones that test it.

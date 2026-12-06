@@ -10,11 +10,6 @@ cada proposta está em `resposta-comentarios-orientador.md`.
 Pontos que apareceram ao aplicar as mudanças e ainda não foram resolvidos. Cada um sai desta
 lista quando vira uma entrada do histórico.
 
-- **Terminologia "classes" × "production code": aplicar o critério no resto do artigo.** O
-  critério foi decidido na entrada 15; falta revisar resumo, metodologia, resultados, discussão e
-  conclusão com ele, e incluir nas ameaças à validade uma frase dizendo que o estudo mede por
-  classe porque os projetos são Java, mas que os conceitos de code smell e test smell não
-  dependem do paradigma.
 - **Definição de *production code* e *test code*:** pedida pelo orientador logo após a primeira
   frase da introdução, com uma ou duas referências. Nenhuma das fontes já citadas define os
   termos; é preciso encontrar e ler uma fonte.
@@ -945,3 +940,51 @@ link findings on both sides and guide their joint refactoring~\cite{cai2026paire
 **Mudanças:** parágrafo substituído no Overleaf e no repositório, que voltam a ter o mesmo texto
 neste trecho. Saíram das pendências o 1º parágrafo da introdução e o "Several studies"; a de
 terminologia passou a ser a aplicação do critério no resto do artigo.
+
+---
+
+## 16. Terminologia: aplicação do critério no artigo
+
+**Arquivos:** `main.tex` (título, resumo, conclusão), `sections/related.tex`,
+`sections/threats.tex`.
+
+**Pedido do orientador (resumo):** evitar "class"/"classes", para o trabalho não parecer
+restrito à orientação a objetos (comentários na introdução e nos trabalhos relacionados,
+registrados nas entradas 10, 14 e 15).
+
+**Nossa proposta:** aplicar o critério da entrada 15 a todas as ocorrências de "class"/"classes"
+do artigo (cerca de 110), agrupadas assim:
+
+- **termos técnicos, mantidos:** "test class" (o arquivo JUnit), "Data Class" (nome do smell),
+  "weighted methods per class" (nome da métrica), "nested class" (defeito do detector),
+  "top-level class", "class declaration", "class member" (denominador da densidade);
+- **estudos citados cuja unidade é a classe, mantidos:** Tahir, Tufano, Cai;
+- **nossa unidade de análise, mantida:** metodologia, resultados, passos do método e
+  contribuições na introdução, resultados no resumo e na conclusão, ameaças à validade;
+- **pergunta principal e RQ1, mantidas:** "the code smells of a production class" define o que
+  é medido; trocar deixaria a pergunta vaga;
+- **argumento geral, trocado:** as quatro ocorrências abaixo, mais uma frase nova nas ameaças à
+  validade.
+
+**Mudanças:**
+
+| Onde | Antes | Depois |
+|---|---|---|
+| Título | Smelly Classes, Smelly Tests? … | Smelly Code, Smelly Tests? … |
+| Resumo, 1ª frase | Several studies report … of the production class under test, which suggests that problematic classes are tested by problematic tests. | A few studies report … of the production code under test, which suggests that problematic production code is tested by problematic tests. |
+| Conclusão, implicações | the severity of the code smells of a class does not indicate the quality of its tests | the severity of the code smells of production code does not indicate the quality of the tests that exercise it |
+| Trabalhos relacionados | Linking a test to the class it tests is a problem of its own. | Linking a test to the unit it tests is a problem of its own. |
+| Ameaças, validade externa | (nova frase) | We study Java projects, so the unit of analysis is the class; the measurement design, however, does not depend on the paradigm and can be applied to other units of production code. |
+
+**Motivos:**
+
+- título e resumo são o que o revisor lê primeiro, e é onde a preocupação do orientador pesa
+  mais; "Smelly Code, Smelly Tests?" mantém o paralelismo do título anterior;
+- no resumo, "Several" virou "A few", como na introdução e nos trabalhos relacionados;
+- a implicação para praticantes é argumento geral;
+- "unit" é o termo do próprio Van Rompaey e Demeyer ("units under test");
+- a frase nas ameaças responde ao revisor que o orientador antecipou; ela afirma só o que é
+  verificável no nosso desenho ("the measurement design does not depend on the paradigm"), e não
+  uma tese geral sobre code smells, que exigiria fonte.
+
+Com isso a pendência de terminologia sai da lista.
