@@ -185,3 +185,69 @@ appears, and which tests are linked to a class, which decides what is being meas
 - "Perceived" saiu das RQs. O resto da redução de "perceived severity" (justificativa do
   rótulo contínuo, título) ainda será feito, como no item 2.
 - Nenhum número nem análise mudou: só a organização entre as RQs.
+
+---
+
+## 4. Resultados: reorganizados pelas novas RQs
+
+**Arquivo:** `sections/results.tex`, da subseção da RQ1 até o fim.
+**Discussão:** itens 4 a 6 de `resposta-comentarios-orientador.md`; consequência da entrada 3.
+Não havia comentários do orientador neste arquivo.
+
+**Resumo:** o texto quase todo só mudou de lugar, por isso o registro é um mapa e não o texto
+completo; o texto anterior está no histórico do Overleaf e no repositório. Nenhum número mudou.
+
+| Nova subseção | Conteúdo | De onde veio |
+|---|---|---|
+| RQ1: Code Smell Severity and Test Smell Density | densidade, intervalo e equivalência | RQ1 antiga, 1º e 2º parágrafos |
+| | confirmados × limpos (só densidade) e confirmados × disputados | RQ1 antiga, 4º parágrafo, sem a parte da contagem bruta |
+| | robustez | RQ1 antiga, 5º parágrafo |
+| | *Individual smells*: por smell e por par | RQ2 antiga, inteira |
+| RQ2: Outcome Normalization | contagem bruta, papel do tamanho, correlação parcial, *distinct* | RQ1 antiga, 3º parágrafo |
+| | confirmados × limpos na contagem bruta e conclusão sobre medir tamanho | RQ1 antiga, 4º parágrafo, e RQ3 antiga, *Normalization* |
+| RQ3: Test-to-Code Binding | ramo estendido e auditoria | RQ3 antiga, *Binding*, sem mudança |
+
+**Também mudou:**
+
+- Saíram a frase de abertura da RQ3 antiga ("The two measurement decisions affect RQ1 in
+  different ways…"), o "As shown in RQ1…" que repetia a análise de tamanho, e "perceived"
+  em dois títulos e duas frases.
+- As caixas de resposta foram reescritas para abrir pelo que se encontrou (item 6):
+
+**Caixas anteriores:**
+
+```latex
+\rqanswer{RQ1}{We found no relation between the severity that reviewers perceived in a
+production class and the density of test smells in its tests. The data rule out a relation
+of moderate or large size, but not a small one. Counting test smells without dividing by
+test size produces a relation, part of which comes from test size.}
+
+\rqanswer{RQ2}{No individual test smell explains the absence of a relation in RQ1. We
+found no smells with opposite effects that cancel out in the aggregate, at least none that
+our tests could detect.}
+
+\rqanswer{RQ3}{Both decisions matter, in different ways. Without dividing by test size, a
+small relation appears that partly reflects test size. Linking classes to every test that references
+them yields a precise null result, but about tests that, for the most part, do not test
+the class.}
+```
+
+**Caixas novas:**
+
+```latex
+\rqanswer{RQ1}{Measured as density, test smells are not related to the severity of the
+code smells of the class, neither in aggregate nor for any individual test smell or pair of
+smells. The data rule out a relation of moderate or large size, but not a small one.}
+
+\rqanswer{RQ2}{Counted without dividing by test size, test smells grow with severity, in
+the direction reported by earlier studies. Part of this relation reflects test size: it
+weakens when size is controlled and disappears in density.}
+
+\rqanswer{RQ3}{Linking each class to every test that references it yields a precise null
+result, but about tests that, for the most part, do not test the class.}
+```
+
+**Limite da inversão do item 6 nesta seção:** os resultados seguem a ordem das RQs, então a
+seção ainda começa pela RQ1, que é o achado de densidade. A ordem das RQs foi mantida porque
+a RQ1 é a pergunta principal; a inversão aparece no resumo, na introdução, na conclusão e nas
+caixas de resposta.
