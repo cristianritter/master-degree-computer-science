@@ -295,3 +295,66 @@ normalization of the outcome and the binding, respectively, affect the answer.
 and~\ref{sec:res-rq3})".
 
 O resumo não cita RQs por número e não mudou.
+
+---
+
+## 6. Menos ênfase em "perceived severity": título e justificativa do rótulo
+
+**Arquivos:** `main.tex` (título), `sections/methodology.tex` (§III-B, *Code Smell Labels*).
+**Discussão:** item 2 de `resposta-comentarios-orientador.md`.
+
+**Comentário do orientador** (já registrado na entrada 3, no trecho da RQ1 antiga):
+
+> Penso que devemos reduzir a complexidade do discurso no artigo, reduzindo essa questão da perceived severity, pois podemos considerar o dataset de code-smells como um ground-truth para a tua pesquisa. As limitações daquele dataset são definidas no escopo do paper que o descreve. Quem tiver curiosidade para saber as eventuais limitações daquele dataset pode obter no paper original
+
+**Respostas do orientador ao item 2:** "Perfeito" (sobre manter, em versão curta, a
+justificativa do rótulo contínuo) e "Excelente!" (sobre a proposta).
+
+**Título:**
+
+```latex
+% antes
+\title{Smelly Classes, Smelly Tests? Developer-Perceived Code Smells and Test Smell
+Density in Dedicated Tests}
+% depois
+\title{Smelly Classes, Smelly Tests? Code Smell Severity and Test Smell Density in
+Dedicated Tests}
+```
+
+**Rótulo agregado:** "i.e., the smell perceived as most severe" virou "i.e., the severity of
+its most severe smell". Com isso, "perceived" não aparece mais no artigo.
+
+**Justificativa do rótulo contínuo:** os dois parágrafos viraram um.
+
+```latex
+% antes
+\paragraph{The sampling design makes binary labels circular}
+MLCQ's appendix states that the reviewers of the last phase cross-checked only samples
+already graded above none. We verified this in the data: all \FamostrasCrosscheck{}
+cross-checked samples had a previous positive grade. The number of reviewers of a unit is
+thus a consequence of its label, not independent evidence for it: \FpctUnidadesUmRevisor{}
+of the units have a single reviewer, and almost all of them are negative. A rule such as
+``positive if any reviewer graded above none'' discards the verdict of the cross-check,
+which was collected precisely to judge the flagged samples: \FpctDisputadas{} of the
+positive units with two or more reviewers were graded none by some reviewer.
+
+The same design lets us measure how reliable an isolated ``none'' is. Because samples, and
+not units, were routed to the cross-check, \FnoneRevisados{} units graded none were
+reviewed again only because the other smell of the sample had been flagged. In
+\FpctNoneSeSustenta{} of them the isolated ``none'' agreed with the final majority.
+% depois
+\paragraph{Why a continuous label}
+MLCQ's appendix states that the reviewers of the last phase cross-checked only samples
+already graded above none; in the data, all \FamostrasCrosscheck{} cross-checked samples
+had a previous positive grade. The number of reviewers of a unit is thus a consequence of
+its label: \FpctUnidadesUmRevisor{} of the units have a single reviewer, almost all of them
+negative. A binary rule such as ``positive if any reviewer graded above none'' would
+therefore be circular, and would discard the verdict of the cross-check: in
+\FpctDisputadas{} of the positive units with two or more reviewers, some reviewer graded
+none.
+```
+
+Saiu o parágrafo sobre a confiabilidade de um "none" isolado (quantas vezes um "none" de um só
+revisor se manteve quando a amostra foi revisada de novo). Esses números não eram usados em
+outro lugar do artigo e continuam na folha de fatos e no pacote de replicação. A palavra
+"circular" foi mantida porque a seção de ameaças remete a ela.

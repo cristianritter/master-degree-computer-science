@@ -55,27 +55,22 @@ minor, major, critical, which we code from zero to \FescalaMax{}. Our unit of la
 therefore the pair (sample, smell); \FamostrasUmSmell{} samples were graded for only one
 of their two smells, so MLCQ has \FunidadesMlcq{} such units.
 
-\paragraph{The sampling design makes binary labels circular}
+\paragraph{Why a continuous label}
 MLCQ's appendix states that the reviewers of the last phase cross-checked only samples
-already graded above none. We verified this in the data: all \FamostrasCrosscheck{}
-cross-checked samples had a previous positive grade. The number of reviewers of a unit is
-thus a consequence of its label, not independent evidence for it: \FpctUnidadesUmRevisor{}
-of the units have a single reviewer, and almost all of them are negative. A rule such as
-``positive if any reviewer graded above none'' discards the verdict of the cross-check,
-which was collected precisely to judge the flagged samples: \FpctDisputadas{} of the
-positive units with two or more reviewers were graded none by some reviewer.
-
-The same design lets us measure how reliable an isolated ``none'' is. Because samples, and
-not units, were routed to the cross-check, \FnoneRevisados{} units graded none were
-reviewed again only because the other smell of the sample had been flagged. In
-\FpctNoneSeSustenta{} of them the isolated ``none'' agreed with the final majority.
+already graded above none; in the data, all \FamostrasCrosscheck{} cross-checked samples
+had a previous positive grade. The number of reviewers of a unit is thus a consequence of
+its label: \FpctUnidadesUmRevisor{} of the units have a single reviewer, almost all of them
+negative. A binary rule such as ``positive if any reviewer graded above none'' would
+therefore be circular, and would discard the verdict of the cross-check: in
+\FpctDisputadas{} of the positive units with two or more reviewers, some reviewer graded
+none.
 
 \paragraph{Label used}
 We avoid any threshold and use the mean severity of the reviewers of each unit as a
 continuous label. A production file may hold several samples of the same smell (e.g.,
 several methods judged for long method); the file's severity for that smell is the
 largest among them. The aggregate label of the file, used in RQ1, is the largest severity
-among the smells it was judged for, i.e., the smell perceived as most severe. Smells for
+among the smells it was judged for, i.e., the severity of its most severe smell. Smells for
 which a file was not judged remain missing and are never treated as zero.
 
 For the group comparisons we also classify each unit by strength of evidence:
