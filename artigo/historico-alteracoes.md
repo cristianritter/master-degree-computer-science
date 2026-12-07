@@ -1513,3 +1513,36 @@ no group, since the cross-check never ruled on that unit.
 ```
 
 Aplicadas no Overleaf principal, na cópia da disciplina e no repositório.
+
+---
+
+## 26. Metodologia: relação JNose–tsDetect dita só no Background
+
+**Arquivo:** `sections/methodology.tex` (parágrafo *Detector*). Aplicado também na cópia da
+disciplina de escrita científica.
+
+**Pedido:** não há comentário do orientador; veio da releitura do artigo: a frase de que o JNose
+reusa e estende as regras do tsDetect estava repetida.
+
+**Nossa proposta e motivos:**
+
+1. **Fica no Background.** Lá a relação explica por que as definições de test smells vêm do
+   tsDetect, sendo o JNose a ferramenta usada (entrada 18).
+2. **Sai da metodologia.** No *Detector* importa a ferramenta e a versão, para reprodução, e isso
+   fica. A metodologia vem logo depois do Background, então o leitor já conhece a relação.
+3. O tsDetect continua citado no Background; a referência não fica órfã.
+
+**Mudanças (texto antigo → novo):**
+
+```latex
+version 2.5.0
+(jnose-core 0.9.4), which reuses and extends the detection rules of
+tsDetect~\cite{peruma2020tsdetect}. We use
+```
+
+```latex
+version 2.5.0
+(jnose-core 0.9.4). We use
+```
+
+Aplicadas no Overleaf principal, na cópia da disciplina e no repositório.
