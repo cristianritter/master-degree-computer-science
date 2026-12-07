@@ -121,8 +121,8 @@ Test and Lazy Test, are therefore mostly missed: their rate drops \FquedaEager{}
 \FquedaLazy{} in these files, while General Fixture, which reads only the test, is stable.
 This affects \FclassesAninhadas{} test
 classes (\FpctClassesAninhadas{}). We keep these classes and flag
-them; the per-smell analysis of RQ1 and the sensitivity analyses report results with and
-without them.
+them; the per-smell analysis of RQ1 and one of its robustness checks report results with
+and without them.
 
 \subsection{Test-to-Code Binding}
 \label{sec:binding}
@@ -204,7 +204,7 @@ The denominator of density is the member count that JNose reports for the class
 (methods, fields, constructors, and nested types), not the number of test methods. We
 report density as occurrences per class member and do not claim it is per test method.
 In classes with a nested type the count is the helper's, which underestimates the
-denominator; the sensitivity analysis without these files addresses this.
+denominator; the robustness check without these files addresses this.
 
 \subsection{Analysis}
 \label{sec:analysis}

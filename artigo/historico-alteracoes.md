@@ -1582,3 +1582,46 @@ Reading the source code of the detector, we found that JNose names a test class 
 ```
 
 Aplicadas no Overleaf principal, na cópia da disciplina e no repositório.
+
+---
+
+## 28. Metodologia: "robustness check" no lugar de "sensitivity analyses"
+
+**Arquivo:** `sections/methodology.tex` (parágrafo do defeito do detector e parágrafo da
+densidade). Aplicado também na cópia da disciplina de escrita científica.
+
+**Pedido:** não há comentário do orientador; veio da releitura do artigo, com a pergunta se a
+análise com e sem as classes afetadas pelo defeito de classe aninhada foi de fato feita.
+
+**Conferido:** foi. `steps/step3-analise/analises/02-por-test-smell/dados/por_test_smell.csv` tem
+os 20 smells, em contagem bruta e densidade, nos recortes `todas` e `sem_nome_divergente`;
+`steps/step3-analise/analises/06-robustez/dados/robustez.csv` repete a RQ1 nos mesmos dois
+recortes. Os resultados relatam os dois (*Individual smells* e o parágrafo de robustez da RQ1).
+
+**Nossa proposta e motivos:** o texto chamava essa verificação de "sensitivity analyses", no
+plural, enquanto a metodologia a descreve no parágrafo *Robustness* e os resultados falam em "the
+two robustness checks". Das duas verificações, só uma é com e sem as classes afetadas (a outra é
+o bootstrap por repositório). O termo passa a ser o mesmo nos três lugares, e o plural sai.
+"Sensitivity analyses" era redação nossa (entrada 7), não do orientador.
+
+**Mudanças (texto antigo → novo):**
+
+```latex
+them; the per-smell analysis of RQ1 and the sensitivity analyses report results with and
+without them.
+```
+
+```latex
+them; the per-smell analysis of RQ1 and one of its robustness checks report results with
+and without them.
+```
+
+```latex
+denominator; the sensitivity analysis without these files addresses this.
+```
+
+```latex
+denominator; the robustness check without these files addresses this.
+```
+
+Aplicadas no Overleaf principal, na cópia da disciplina e no repositório.
