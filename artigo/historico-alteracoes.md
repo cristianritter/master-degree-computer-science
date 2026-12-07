@@ -1625,3 +1625,39 @@ denominator; the robustness check without these files addresses this.
 ```
 
 Aplicadas no Overleaf principal, na cópia da disciplina e no repositório.
+
+---
+
+## 29. Metodologia: as duas estratégias do ramo determinístico são convenções de nome
+
+**Arquivo:** `sections/methodology.tex` (subseção *Test-to-Code Binding*). Aplicado também na
+cópia da disciplina de escrita científica.
+
+**Pedido:** não há comentário do orientador; veio da releitura do artigo. A dúvida era se o
+binding contradizia os trabalhos relacionados: lá o ramo determinístico "relies on" convenções de
+nome (Van Rompaey e Demeyer); aqui uma das estratégias é a resolução do próprio JNose.
+
+**Conferido:** não há contradição. No artigo de Van Rompaey e Demeyer, *Naming Convention* casa
+teste e produção por "typical naming schemes" (o nome da unidade com "Test" antes ou depois) e o
+script "can be tailored to the actual naming convention applied within a project". A resolução do
+JNose, que desmontamos, é essa convenção seguida de busca pelo nome do arquivo; a estratégia
+*Convention* é a mesma ideia ajustada aos sufixos comuns em Java.
+
+**Nossa proposta e motivos:** o texto já estava correto, mas a ligação só aparecia no meio do item
+do JNose, e o leitor podia tomar "Exact path" como um terceiro critério sem relação com a
+literatura. Três palavras na frase que forma o ramo dizem o que as duas estratégias têm em comum.
+Foi descartada uma versão com nova citação de Van Rompaey e Demeyer, que o item *Convention* já
+cita duas linhas acima. A frase da desmontagem do JNose fica: é ela que sustenta que a resolução
+da ferramenta é uma convenção de nome.
+
+**Mudanças (texto antigo → novo):**
+
+```latex
+The first two strategies form the \emph{deterministic} branch:
+```
+
+```latex
+The first two strategies, both naming conventions, form the \emph{deterministic} branch:
+```
+
+Aplicadas no Overleaf principal, na cópia da disciplina e no repositório.
