@@ -112,8 +112,9 @@ Such a file can never yield a test class, so removing it changes nothing in the
 collection; \FarquivosRemovidosNpe{} files in \FreposRemovidosNpe{} repositories were
 removed.
 
-\paragraph{A known defect of the detector}
-JNose names a test class after the \emph{last} class declaration it visits. In files with
+\paragraph{A defect of the detector}
+Reading the source code of the detector, we found that JNose names a test class after the
+\emph{last} class declaration it visits. In files with
 a nested class it reports the nested helper's name, and it resolves the production class
 from that name. The two smells that compare the test against its production class, Eager
 Test and Lazy Test, are therefore mostly missed: their rate drops \FquedaEager{} and

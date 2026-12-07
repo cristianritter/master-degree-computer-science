@@ -1546,3 +1546,39 @@ version 2.5.0
 ```
 
 Aplicadas no Overleaf principal, na cópia da disciplina e no repositório.
+
+---
+
+## 27. Metodologia: defeito do detector encontrado por nós, não "conhecido"
+
+**Arquivo:** `sections/methodology.tex` (parágrafo do defeito de classe aninhada). Aplicado também
+na cópia da disciplina de escrita científica.
+
+**Pedido:** não há comentário do orientador; veio da releitura do artigo, com a pergunta se "a
+known defect" não exigia citar uma fonte.
+
+**Nossa proposta e motivos:**
+
+1. **Não há fonte.** O defeito foi encontrado por nós, lendo o código do `flowClass` no
+   jnose-core (README do step 1, seção 5). Procuramos nos repositórios do JNose no GitHub
+   (arieslab/jnose: 64 issues e PRs; arieslab/jnose-core: 5; jnose-dataset e JNose-Validation:
+   nenhuma) e nenhum trata de classe aninhada ou do nome reportado da classe de teste; o mais
+   próximo, arieslab/jnose#37, trata de arquivos de teste não encontrados. A busca no código pela
+   API exige login, então ficou restrita a issues e PRs.
+2. **"Known" pedia referência.** No artigo, "a known defect" soa como algo relatado por outros; a
+   frase passa a dizer de onde veio. O resto do parágrafo não muda.
+
+**Mudanças (texto antigo → novo):**
+
+```latex
+\paragraph{A known defect of the detector}
+JNose names a test class after the \emph{last} class declaration it visits. In files with
+```
+
+```latex
+\paragraph{A defect of the detector}
+Reading the source code of the detector, we found that JNose names a test class after the
+\emph{last} class declaration it visits. In files with
+```
+
+Aplicadas no Overleaf principal, na cópia da disciplina e no repositório.
