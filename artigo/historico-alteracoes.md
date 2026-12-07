@@ -1464,3 +1464,52 @@ All data, scripts, and audit spreadsheets are available in a replication package
 ```
 
 Aplicadas no Overleaf principal, na cópia da disciplina e no repositório.
+
+---
+
+## 25. Metodologia: regra dos grupos de evidência por arquivo
+
+**Arquivo:** `sections/methodology.tex` (parágrafo depois do *Label used*). Aplicado também na
+cópia da disciplina de escrita científica.
+
+**Pedido:** não há comentário do orientador; veio da releitura do artigo, com a pergunta de onde
+as comparações de grupos foram usadas (RQ1: confirmados × limpos e confirmados × disputados;
+RQ2: contagem bruta × densidade entre confirmados e limpos).
+
+**Nossa proposta e motivos:**
+
+1. **Texto e script divergiam.** O artigo definia *confirmed* como "the majority graded above
+   none"; pelo texto, uma unidade com um único revisor positivo seria confirmada. No script
+   (`steps/step2-binding/tools/normalizar_mlcq.py`, `estrato_de`), confirmada exige dois ou mais
+   revisores e maioria estrita (mais da metade); o positivo de revisor solitário é uma categoria à
+   parte. A definição passa a dizer isso, e "more than half" deixa explícito que um empate (1 de 2)
+   é disputado.
+2. **Faltava a regra do arquivo.** As unidades eram classificadas, mas as comparações são entre
+   arquivos, e o texto não dizia como o arquivo herda o grupo. A regra, conferida em
+   `steps/step3-analise/tools/variaveis.py` (`grupo_arquivo`): confirmado se alguma unidade é
+   confirmada; limpo se todas são limpas; disputado se alguma é disputada, nenhuma confirmada e
+   nenhuma é positivo de revisor solitário; qualquer arquivo sem unidade confirmada e com positivo
+   de revisor solitário fica fora dos grupos. Isso também explica por que os grupos não somam o
+   total de arquivos.
+
+Não é análise nova: só descreve o que os scripts já faziam; nenhum número muda.
+
+**Mudanças (texto antigo → novo):**
+
+```latex
+For the group comparisons we also classify each unit by strength of evidence:
+\emph{confirmed} (the majority graded above none), \emph{clean} (all reviewers graded
+none), and \emph{disputed} (someone graded above none, but not the majority).
+```
+
+```latex
+For the group comparisons we also classify each unit by strength of evidence:
+\emph{confirmed} (two or more reviewers, and more than half graded above none),
+\emph{clean} (all reviewers graded none), and \emph{disputed} (someone graded above none,
+but not more than half). A file is confirmed if any of its units is confirmed, clean if
+all of its units are clean, and disputed if some unit is disputed and none is confirmed.
+A file with no confirmed unit and a positive unit graded by a single reviewer belongs to
+no group, since the cross-check never ruled on that unit.
+```
+
+Aplicadas no Overleaf principal, na cópia da disciplina e no repositório.

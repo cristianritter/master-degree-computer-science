@@ -74,8 +74,12 @@ among the smells it was judged for, i.e., the severity of its most severe smell.
 which a file was not judged remain missing and are never treated as zero.
 
 For the group comparisons we also classify each unit by strength of evidence:
-\emph{confirmed} (the majority graded above none), \emph{clean} (all reviewers graded
-none), and \emph{disputed} (someone graded above none, but not the majority).
+\emph{confirmed} (two or more reviewers, and more than half graded above none),
+\emph{clean} (all reviewers graded none), and \emph{disputed} (someone graded above none,
+but not more than half). A file is confirmed if any of its units is confirmed, clean if
+all of its units are clean, and disputed if some unit is disputed and none is confirmed.
+A file with no confirmed unit and a positive unit graded by a single reviewer belongs to
+no group, since the cross-check never ruled on that unit.
 
 \subsection{Test Smell Collection}
 \label{sec:collection}
