@@ -1395,3 +1395,40 @@ severity, neither in aggregate nor for any individual test smell.
 ```
 
 Aplicadas no Overleaf principal, na cópia da disciplina e no repositório.
+
+---
+
+## 23. Introdução: "the studies above" e o controle do tamanho do teste
+
+**Arquivo:** `sections/introduction.tex` (2º parágrafo). Aplicado também na cópia da disciplina
+de escrita científica.
+
+**Pedido:** não há comentário do orientador; veio da releitura do artigo. "The studies above"
+parecia se referir a estudos ainda não citados.
+
+**Nossa proposta e motivos:**
+
+1. **Referência ambígua.** Os estudos são os do 1º parágrafo (Tahir, Tufano e Cai), mas as
+   citações mais próximas da frase são Spadini e Martins, no próprio 2º parágrafo, que não são
+   os estudos em questão. A frase passa a nomeá-los pelo que fazem: "the studies that report the
+   relation", com a palavra que o parágrafo já usa ("The relation matters", "Whether the relation
+   holds").
+2. **Afirmação mais forte que a fonte.** "Do not control for test size" vale para o Tahir, que diz
+   não controlar, mas Tufano e Cai apenas não relatam controle algum. A síntese dos trabalhos
+   relacionados já usa "no reported control" por esse motivo; a introdução passa a dizer o mesmo.
+   O Spadini controla o tamanho, mas estuda outra relação (test smells e defeitos), por isso não
+   entra na frase.
+
+**Mudanças (texto antigo → novo):**
+
+```latex
+linked to tests decides which tests are measured. The studies above do not control for
+test size, and it remains open
+```
+
+```latex
+linked to tests decides which tests are measured. The studies that report the relation do
+not report a control for test size, and it remains open
+```
+
+Aplicadas no Overleaf principal, na cópia da disciplina e no repositório.
