@@ -1432,3 +1432,35 @@ not report a control for test size, and it remains open
 ```
 
 Aplicadas no Overleaf principal, na cópia da disciplina e no repositório.
+
+---
+
+## 24. Introdução: frase do pacote de replicação sem a parte de método
+
+**Arquivo:** `sections/introduction.tex` (frase depois das contribuições). Aplicado também na
+cópia da disciplina de escrita científica.
+
+**Pedido:** não há comentário do orientador; veio da releitura do artigo, com a pergunta se a
+frase era relevante o bastante para estar ali.
+
+**Nossa proposta e motivos:**
+
+1. **A disponibilidade fica.** Revisores procuram cedo se há pacote de replicação, e a introdução é
+   o lugar natural do link, que entra quando houver o DOI do dataset (pendência).
+2. **"Every number in this paper is generated from them" sai.** É detalhe de método e já está na
+   subseção *Reproducibility* da metodologia, de forma mais precisa (macros geradas por um script e
+   um conferidor), e na legenda da figura do pipeline. A menção ao pacote no fim da conclusão fica,
+   porque tem outra função: trabalhos futuros podem partir dos dados.
+
+**Mudanças (texto antigo → novo):**
+
+```latex
+All data, scripts, and audit spreadsheets are available in a replication package, and
+every number in this paper is generated from them.
+```
+
+```latex
+All data, scripts, and audit spreadsheets are available in a replication package.
+```
+
+Aplicadas no Overleaf principal, na cópia da disciplina e no repositório.
